@@ -1,0 +1,913 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 6.8.0-2ed8dfabb690ff337a5797129f2cd92902b0c87b  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="842" columnWidth="557" leftMargin="19" rightMargin="19" topMargin="19" bottomMargin="19" uuid="34c13d5a-cd6b-451e-8001-9fd298d2274a">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="0"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="1000"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="localhost"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="namars" class="java.lang.String"/>
+	<parameter name="alamatrs" class="java.lang.String"/>
+	<parameter name="kotars" class="java.lang.String"/>
+	<parameter name="propinsirs" class="java.lang.String"/>
+	<parameter name="kontakrs" class="java.lang.String"/>
+	<parameter name="emailrs" class="java.lang.String"/>
+	<parameter name="logo" class="java.io.InputStream"/>
+	<parameter name="masalah" class="java.lang.String"/>
+	<parameter name="finger" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,  
+                    concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,mpp_evaluasi.tanggal,  
+                    ifnull(bangsal.nm_bangsal,'Ranap Gabung') as ruang,ifnull(kamar_inap.kd_kamar,'RG') as kamar,kamar_inap.tgl_masuk,kamar_inap.jam_masuk,
+                    mpp_evaluasi.kd_dokter,dokterpj.nm_dokter as dpjp,mpp_evaluasi.kd_konsulan,dokterkonsulen.nm_dokter as konsulan,  
+                    mpp_evaluasi.diagnosis,mpp_evaluasi.kelompok,mpp_evaluasi.assesmen_adl,mpp_evaluasi.assesmen_adl_ket,mpp_evaluasi.assesmen_riwayat,mpp_evaluasi.assesmen_kronis_ket,
+                    mpp_evaluasi.assesmen_polakebiasaan,mpp_evaluasi.assesmen_pola_ket,mpp_evaluasi.assesmen_riwayat_lain,mpp_evaluasi.assesmen_spiritual,mpp_evaluasi.assesmen_agama,mpp_evaluasi.assesmen_sosial,
+                    mpp_evaluasi.assesmen_budaya,mpp_evaluasi.assesmen_lingkungan,mpp_evaluasi.assesmen_lingkungan_ket,mpp_evaluasi.assesmen_dukungan,mpp_evaluasi.assesmen_dukungan_ket,mpp_evaluasi.assesmen_finansial,
+                    mpp_evaluasi.assesmen_finansial_ket,mpp_evaluasi.assesmen_mental,mpp_evaluasi.assesmen_mental_ket,mpp_evaluasi.assesmen_alternatif,mpp_evaluasi.assesmen_alternatif_ket,mpp_evaluasi.assesmen_pemahaman,
+                    mpp_evaluasi.assesmen_pemahaman_ket,mpp_evaluasi.assesmen_harapan,mpp_evaluasi.assesmen_harapan_ket,mpp_evaluasi.assesmen_asuransi,mpp_evaluasi.assesmen_trauma,mpp_evaluasi.assesmen_trauma_ket,mpp_evaluasi.assesmen_legal,
+                    mpp_evaluasi.assesmen_legal_ket,mpp_evaluasi.identifikasi_masalah,mpp_evaluasi.identifikasi_masalah_lain,mpp_evaluasi.perencanaan_mpp,mpp_evaluasi.perencanaan_mpp_lain,mpp_evaluasi.keputusan,mpp_evaluasi.keputusan_lain,mpp_evaluasi.kesimpulan,
+                    mpp_evaluasi.DP1a,mpp_evaluasi.DP1b,mpp_evaluasi.DP1c,mpp_evaluasi.DP1d,mpp_evaluasi.DP2a,mpp_evaluasi.DP2b,mpp_evaluasi.DP2c,mpp_evaluasi.DP3a,mpp_evaluasi.DP3b,mpp_evaluasi.DP4a,mpp_evaluasi.DP4b,
+                    mpp_evaluasi.DP5a,mpp_evaluasi.DP5b,mpp_evaluasi.DP5c,mpp_evaluasi.DP6a,mpp_evaluasi.DP6b,
+                    mpp_evaluasi.nip,
+                    petugas.nama 
+                    from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis 
+                    inner join mpp_evaluasi on mpp_evaluasi.no_rawat=reg_periksa.no_rawat  
+                    left join kamar_inap on reg_periksa.no_rawat=kamar_inap.no_rawat 
+                    left join kamar on kamar_inap.kd_kamar=kamar.kd_kamar 
+                    left join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal 
+                    inner join dokter as dokterpj on mpp_evaluasi.kd_dokter=dokterpj.kd_dokter  
+                    inner join dokter as dokterkonsulen on mpp_evaluasi.kd_konsulan=dokterkonsulen.kd_dokter  
+                    inner join petugas on mpp_evaluasi.nip=petugas.nip  
+                    inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel  
+                    inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec  
+                    inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab  
+                    inner join propinsi on pasien.kd_prop=propinsi.kd_prop]]>
+	</queryString>
+	<field name="no_rawat" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="no_rawat"/>
+		<property name="com.jaspersoft.studio.field.label" value="no_rawat"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reg_periksa"/>
+	</field>
+	<field name="no_rkm_medis" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="no_rkm_medis"/>
+		<property name="com.jaspersoft.studio.field.label" value="no_rkm_medis"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+	</field>
+	<field name="nm_pasien" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nm_pasien"/>
+		<property name="com.jaspersoft.studio.field.label" value="nm_pasien"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+	</field>
+	<field name="jk" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="jk"/>
+		<property name="com.jaspersoft.studio.field.label" value="jk"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+	</field>
+	<field name="tgl_lahir" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="tgl_lahir"/>
+		<property name="com.jaspersoft.studio.field.label" value="tgl_lahir"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+	</field>
+	<field name="alamat" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="alamat"/>
+		<property name="com.jaspersoft.studio.field.label" value="alamat"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+	</field>
+	<field name="tanggal" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="tanggal"/>
+		<property name="com.jaspersoft.studio.field.label" value="tanggal"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="ruang" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="ruang"/>
+		<property name="com.jaspersoft.studio.field.label" value="ruang"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+	</field>
+	<field name="kamar" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="kamar"/>
+		<property name="com.jaspersoft.studio.field.label" value="kamar"/>
+	</field>
+	<field name="tgl_masuk" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tgl_masuk"/>
+		<property name="com.jaspersoft.studio.field.label" value="tgl_masuk"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="kamar_inap"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="jam_masuk" class="java.sql.Time">
+		<property name="com.jaspersoft.studio.field.name" value="jam_masuk"/>
+		<property name="com.jaspersoft.studio.field.label" value="jam_masuk"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="kamar_inap"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="kd_dokter" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="kd_dokter"/>
+		<property name="com.jaspersoft.studio.field.label" value="kd_dokter"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="dpjp" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nm_dokter"/>
+		<property name="com.jaspersoft.studio.field.label" value="dpjp"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="dokter"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="kd_konsulan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="kd_konsulan"/>
+		<property name="com.jaspersoft.studio.field.label" value="kd_konsulan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="konsulan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nm_dokter"/>
+		<property name="com.jaspersoft.studio.field.label" value="konsulan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="dokter"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="diagnosis" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="diagnosis"/>
+		<property name="com.jaspersoft.studio.field.label" value="diagnosis"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="kelompok" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="kelompok"/>
+		<property name="com.jaspersoft.studio.field.label" value="kelompok"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_adl" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_adl"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_adl"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_adl_ket" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_adl_ket"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_adl_ket"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_riwayat" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_riwayat"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_riwayat"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_kronis_ket" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_kronis_ket"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_kronis_ket"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_polakebiasaan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_polakebiasaan"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_polakebiasaan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_pola_ket" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_pola_ket"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_pola_ket"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_riwayat_lain" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_riwayat_lain"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_riwayat_lain"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_spiritual" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_spiritual"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_spiritual"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_agama" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_agama"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_agama"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_sosial" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_sosial"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_pola_ket"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_budaya" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_budaya"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_budaya"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_lingkungan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_lingkungan"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_lingkungan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_lingkungan_ket" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_lingkungan_ket"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_lingkungan_ket"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_dukungan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_dukungan"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_dukungan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_dukungan_ket" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_dukungan_ket"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_dukungan_ket"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_finansial" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_finansial"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_finansial"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_finansial_ket" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_finansial_ket"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_finansial_ket"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_mental" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_mental"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_mental"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_mental_ket" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_mental_ket"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_mental_ket"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_alternatif" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_alternatif"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_alternatif"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_alternatif_ket" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_alternatif_ket"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_alternatif_ket"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_pemahaman" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_pemahaman"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_pemahaman"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_pemahaman_ket" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_pemahaman_ket"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_pemahaman_ket"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_harapan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_harapan"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_harapan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_harapan_ket" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_harapan_ket"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_harapan_ket"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_asuransi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_asuransi"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_asuransi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_trauma" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_trauma"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_trauma"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_trauma_ket" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_trauma_ket"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_trauma_ket"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_legal" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_legal"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_legal"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="assesmen_legal_ket" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="assesmen_legal_ket"/>
+		<property name="com.jaspersoft.studio.field.label" value="assesmen_legal_ket"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="identifikasi_masalah" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="identifikasi_masalah"/>
+		<property name="com.jaspersoft.studio.field.label" value="identifikasi_masalah"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="identifikasi_masalah_lain" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="identifikasi_masalah_lain"/>
+		<property name="com.jaspersoft.studio.field.label" value="identifikasi_masalah_lain"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="perencanaan_mpp" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="perencanaan_mpp"/>
+		<property name="com.jaspersoft.studio.field.label" value="perencanaan_mpp"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="perencanaan_mpp_lain" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="perencanaan_mpp_lain"/>
+		<property name="com.jaspersoft.studio.field.label" value="perencanaan_mpp_lain"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="keputusan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="keputusan"/>
+		<property name="com.jaspersoft.studio.field.label" value="keputusan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="keputusan_lain" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="keputusan_lain"/>
+		<property name="com.jaspersoft.studio.field.label" value="keputusan_lain"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="kesimpulan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="kesimpulan"/>
+		<property name="com.jaspersoft.studio.field.label" value="kesimpulan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DP1a" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DP1a"/>
+		<property name="com.jaspersoft.studio.field.label" value="DP1a"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DP1b" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DP1b"/>
+		<property name="com.jaspersoft.studio.field.label" value="DP1b"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DP1c" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DP1c"/>
+		<property name="com.jaspersoft.studio.field.label" value="DP1c"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DP1d" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DP1d"/>
+		<property name="com.jaspersoft.studio.field.label" value="DP1d"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DP2a" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DP2a"/>
+		<property name="com.jaspersoft.studio.field.label" value="DP2a"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DP2b" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DP2b"/>
+		<property name="com.jaspersoft.studio.field.label" value="DP2b"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DP2c" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DP2c"/>
+		<property name="com.jaspersoft.studio.field.label" value="DP2c"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DP3a" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DP3a"/>
+		<property name="com.jaspersoft.studio.field.label" value="DP3a"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DP3b" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DP3b"/>
+		<property name="com.jaspersoft.studio.field.label" value="DP3b"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DP4a" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DP4a"/>
+		<property name="com.jaspersoft.studio.field.label" value="DP4a"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DP4b" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DP4b"/>
+		<property name="com.jaspersoft.studio.field.label" value="DP4b"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DP5a" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DP5a"/>
+		<property name="com.jaspersoft.studio.field.label" value="DP5a"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DP5b" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DP5b"/>
+		<property name="com.jaspersoft.studio.field.label" value="DP5b"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DP5c" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DP5c"/>
+		<property name="com.jaspersoft.studio.field.label" value="DP5c"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DP6a" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DP6a"/>
+		<property name="com.jaspersoft.studio.field.label" value="DP6a"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DP6b" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DP6b"/>
+		<property name="com.jaspersoft.studio.field.label" value="DP6b"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nip" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nip"/>
+		<property name="com.jaspersoft.studio.field.label" value="nip"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mpp_evaluasi"/>
+	</field>
+	<field name="nama" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nama"/>
+		<property name="com.jaspersoft.studio.field.label" value="nama"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="petugas"/>
+	</field>
+	<title>
+		<band height="804">
+			<textField>
+				<reportElement x="0" y="44" width="555" height="14" uuid="2c2c779f-b976-4237-b015-6090c3225557"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["E-mail : "+$P{emailrs}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="1" y="62" width="554" height="740" uuid="5efab5f7-d253-4f54-804a-1cdb91cce032"/>
+				<graphicElement>
+					<pen lineWidth="0.75"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="0" y="34" width="555" height="14" uuid="096e469d-73a2-4167-94c4-8556ac919cd3"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{kontakrs}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="9" width="555" height="17" uuid="089bdb6c-b5b3-4316-a58f-578a0ed38d87"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="12"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{namars}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="23" width="555" height="14" uuid="85a023cf-6a86-4f25-b02d-c0678e881437"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{alamatrs}+", "+$P{kotars}+", "+$P{propinsirs}]]></textFieldExpression>
+			</textField>
+			<image scaleImage="FillFrame" isUsingCache="true" onErrorType="Blank">
+				<reportElement x="1" y="10" width="45" height="45" uuid="7cbac9b1-a974-4d0d-8de0-94b99cdd60f2"/>
+				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
+			</image>
+			<line>
+				<reportElement x="0" y="56" width="557" height="1" uuid="46d14ded-763b-4c5a-add9-89cb79e36fd3"/>
+				<graphicElement>
+					<pen lineWidth="2.0" lineStyle="Double"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="1" y="78" width="554" height="1" uuid="ba9aa647-e524-46f8-adfb-6d4a9d562118">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.75"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="10" y="81" width="116" height="16" uuid="1b74f8d2-2b4c-4efe-b65f-459a4e38406a">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Tanggal Evaluasi]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy HH:mm:ss">
+				<reportElement x="10" y="102" width="116" height="109" uuid="d50ed745-c279-4f52-b1fb-7c350da58218">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tanggal}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="130" y="79" width="1" height="723" uuid="d91f48d3-715e-4564-9233-65b88cb73db9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.75"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="1" y="99" width="554" height="1" uuid="9c2519dc-610e-4b05-b331-50156e030502">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.75"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement x="145" y="185" width="399" height="26" uuid="89030ce4-0bc6-48e7-bf40-39fb77012f8f">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Tahoma" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{assesmen_pemahaman} + " " + $F{assesmen_pemahaman_ket}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="130" y="162" width="425" height="1" uuid="7fe792f1-440b-4a15-8842-7405c0c53048"/>
+				<graphicElement>
+					<pen lineWidth="0.75"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="140" y="81" width="412" height="16" uuid="315e4282-93dd-4d97-901f-167396288257">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="11" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[A. Assesment]]></text>
+			</staticText>
+			<line>
+				<reportElement x="130" y="213" width="425" height="1" uuid="0547ab36-4e6a-4270-b9c7-8e80bab08dd8"/>
+				<graphicElement>
+					<pen lineWidth="0.4"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement mode="Transparent" x="146" y="123" width="399" height="37" uuid="23e56738-5e83-4918-b092-e7d652bb9e75">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="Tahoma" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{assesmen_alternatif} + " " + $F{assesmen_alternatif_ket}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="1" y="62" width="554" height="16" backcolor="#F0F0DC" uuid="b27a30cd-1512-40c0-8223-fed1945951bf"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Form A – Evaluasi Awal Manajer Pelayanan Pasien]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="133" y="101" width="416" height="20" uuid="12aad749-75b1-480f-9baf-e7ed212dda34">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[8. Riwayat pengobatan alternatif dan/atau Non Medis :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="133" y="163" width="416" height="20" uuid="8f8bf4a5-38b2-40e7-89d1-46ff27a4df85">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[9. Pemahaman terhadap kesehatan :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="133" y="214" width="416" height="20" uuid="f63a7e47-965f-47ba-ac1d-f527a2fab604">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[10. Harapan terhadap asuhan :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="145" y="236" width="399" height="30" uuid="45ea7add-3bc5-4d02-afcc-3d97e5c462b5">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Tahoma" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{assesmen_harapan} + " " + $F{assesmen_harapan_ket}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="130" y="269" width="425" height="1" uuid="260835c7-8dfb-4cd8-92c6-e5e3dceb6da6"/>
+				<graphicElement>
+					<pen lineWidth="0.4"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="133" y="270" width="416" height="20" uuid="7572699b-76cf-44bf-9bf2-78ccdea1af84">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[11. Status Asuransi :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="145" y="292" width="399" height="18" uuid="ed1498cf-7c72-4d90-85c8-6ff0f7849716">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Tahoma" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{assesmen_asuransi}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="133" y="313" width="416" height="20" uuid="4be7f413-f0ac-4872-bf17-3d4e9bb7d340">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[12. Riwayat trauma / kekerasan]]></text>
+			</staticText>
+			<line>
+				<reportElement x="130" y="312" width="425" height="1" uuid="677d2df3-44fb-4c48-9d67-2c506596089b"/>
+				<graphicElement>
+					<pen lineWidth="0.4"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement x="145" y="335" width="399" height="24" uuid="1d280898-4aff-4b7b-9e0c-ecdaccc86ef2">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Tahoma" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{assesmen_trauma} + " " + $F{assesmen_trauma_ket}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="130" y="362" width="425" height="1" uuid="779f9779-fc9e-4f44-b693-9acfe7b0bf52"/>
+				<graphicElement>
+					<pen lineWidth="0.4"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="133" y="363" width="416" height="20" uuid="ada44f12-78ad-4007-8f63-804d10c49346">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[13. Aspek Legal / Advokasi :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="145" y="385" width="399" height="24" uuid="d4562b78-afcc-4bee-b25a-7b14281b2262">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Tahoma" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{assesmen_legal} + " " + $F{assesmen_legal_ket}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="140" y="420" width="412" height="16" uuid="55fce86c-3dd2-4ea4-8c44-4f5be2f91bf8">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="11" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[B. Identifikasi Masalah ]]></text>
+			</staticText>
+			<line>
+				<reportElement x="131" y="438" width="424" height="1" uuid="aef5bbd4-5f24-4d6f-9dc1-6982abf1d9cf">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.75"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="131" y="418" width="425" height="1" uuid="1fe48396-e12d-47df-8d26-68ca5e07a452"/>
+				<graphicElement>
+					<pen lineWidth="0.4"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement x="140" y="440" width="399" height="24" uuid="c3a17ecc-ca26-4b58-97c1-15950aefe6cf">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Tahoma" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{identifikasi_masalah}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="140" y="467" width="399" height="24" uuid="65b4bd19-689b-4a57-ae24-b439e1bb5fd8">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Tahoma" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Masalah Lainnya : " + $F{identifikasi_masalah_lain}
+]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="131" y="499" width="425" height="1" uuid="9ef5ca0b-b219-408a-85b3-ff633de71356"/>
+				<graphicElement>
+					<pen lineWidth="0.4"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="140" y="501" width="412" height="16" uuid="874cb00b-0ec2-4e31-aaea-57583551c748">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="11" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[C. Perencanaan MPP :]]></text>
+			</staticText>
+			<line>
+				<reportElement x="131" y="519" width="424" height="1" uuid="6e912f52-bb09-44b9-a345-b21b4fc8f47d">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.75"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement x="140" y="521" width="399" height="24" uuid="9ff54ca4-3e22-4104-8a5f-45ca52040fc1">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Tahoma" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{perencanaan_mpp}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="140" y="548" width="399" height="24" uuid="047ea3d8-28ac-49ab-a89f-4625520f19e7">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Tahoma" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Lainnya : " + $F{perencanaan_mpp_lain}
+]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="140" y="627" width="399" height="23" uuid="bcc500cd-af0a-46dd-958e-235cd7434185">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Tahoma" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Penjelasan : " + $F{keputusan_lain}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="140" y="580" width="412" height="16" uuid="77b25c4c-3f77-4ae6-a1c1-296c84b8abd1">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="11" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[D. Keputusan Pasien dan atau Keluarga :]]></text>
+			</staticText>
+			<line>
+				<reportElement x="131" y="578" width="425" height="1" uuid="7a097bb7-881e-46d0-ae10-52aad9653a98"/>
+				<graphicElement>
+					<pen lineWidth="0.4"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="131" y="598" width="424" height="1" uuid="5015b8dd-bbac-4c7c-b577-8580cfc8fb51">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.75"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement x="140" y="600" width="399" height="24" uuid="6c60f9bf-4698-45bb-a017-5e652abc7ebc">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Tahoma" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{keputusan}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="131" y="655" width="425" height="1" uuid="7364063c-dc69-40e7-8bbb-86b219b25b6d"/>
+				<graphicElement>
+					<pen lineWidth="0.4"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="140" y="657" width="412" height="16" uuid="2dbb02cc-4d08-443a-ba88-f1d704511f64">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="11" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[E. Kesimpulan :]]></text>
+			</staticText>
+			<line>
+				<reportElement x="131" y="675" width="424" height="1" uuid="daffee9f-e7fb-45c5-80da-2b960a4784f5">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.75"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement x="140" y="694" width="399" height="24" uuid="2a65916e-a926-4c6b-8b28-b1e02b847e82">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Tahoma" size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{kesimpulan}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="140" y="677" width="238" height="15" uuid="be86399b-2f9f-4de7-b65a-4d276433a26f"/>
+				<textElement markup="styled">
+					<font fontName="Tahoma"/>
+				</textElement>
+				<text><![CDATA[PASIEN INI PERLU DIKELOLA MPP :]]></text>
+			</staticText>
+		</band>
+	</title>
+</jasperReport>

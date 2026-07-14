@@ -1,0 +1,219 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 131072000 bytes for G1 virtual space
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   The process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Zero Based Compressed Oops mode in which the Java heap is
+#     placed in the first 32GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 32GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (./src/hotspot/os/windows/os_windows.cpp:3321), pid=7016, tid=6564
+#
+# JRE version:  (15.0.2+10) (build )
+# Java VM: OpenJDK 64-Bit Server VM (15.0.2+10, mixed mode, sharing, tiered, compressed oops, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Dfile.encoding=UTF-8 -Xms8000m -Xmx8000m simrskhanza.SIMRSKhanza
+
+Host: 12th Gen Intel(R) Core(TM) i7-12700, 20 cores, 31G,  Windows 10 , 64 bit Build 26100 (10.0.26100.7623)
+Time: Thu Feb 12 09:37:43 2026 SE Asia Standard Time elapsed time: 0.019619 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00000252981f9580):  JavaThread "Unknown thread" [_thread_in_vm, id=6564, stack(0x000000a6b5b00000,0x000000a6b5c00000)]
+
+Stack: [0x000000a6b5b00000,0x000000a6b5c00000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x5f7a0a]
+V  [jvm.dll+0x796fb9]
+V  [jvm.dll+0x798713]
+V  [jvm.dll+0x798d63]
+V  [jvm.dll+0x1fc4f8]
+V  [jvm.dll+0x5f4d5a]
+V  [jvm.dll+0x5e9b45]
+V  [jvm.dll+0x2b5bfd]
+V  [jvm.dll+0x2b5a62]
+V  [jvm.dll+0x2bb8cc]
+V  [jvm.dll+0x307701]
+V  [jvm.dll+0x306d94]
+V  [jvm.dll+0x28cd2a]
+V  [jvm.dll+0x28de90]
+V  [jvm.dll+0x774991]
+V  [jvm.dll+0x3155f4]
+V  [jvm.dll+0x755cfc]
+V  [jvm.dll+0x39307f]
+V  [jvm.dll+0x394d21]
+C  [jli.dll+0x5243]
+C  [ucrtbase.dll+0x37b0]
+C  [KERNEL32.DLL+0x2e8d7]
+C  [ntdll.dll+0x8c53c]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007fff33771a90, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+
+Other Threads:
+  0x000002529826f220 GCTaskThread "GC Thread#0" [stack: 0x000000a6b5c00000,0x000000a6b5d00000] [id=5596]
+  0x000002529827cbb0 ConcurrentGCThread "G1 Main Marker" [stack: 0x000000a6b5d00000,0x000000a6b5e00000] [id=27928]
+  0x00000252c5c938c0 ConcurrentGCThread "G1 Conc#0" [stack: 0x000000a6b5e00000,0x000000a6b5f00000] [id=3264]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007fff32f1de17]
+
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x00000252981f5530] Heap_lock - owner thread: 0x00000252981f9580
+
+Heap address: 0x000000060c000000, size: 8000 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 0.
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0, Narrow klass range: 0x0
+
+Heap:
+ garbage-first heap   total 8192000K, used 0K [0x000000060c000000, 0x0000000800000000)
+  region size 4096K, 0 young (0K), 0 survivors (0K)
+ Metaspace       used 0K, capacity 0K, committed 0K, reserved 0K
+  class space    used 0K, capacity 0K, committed 0K, reserved 0K
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, OA=open archive, CA=closed archive, TAMS=top-at-mark-start (previous, next)
+
+Card table byte_map: [0x00000252b4210000,0x00000252b51b0000] _byte_map_base: 0x00000252b11b0000
+
+Marking Bits (Prev, Next): (CMBitMap*) 0x000002529826fa10, (CMBitMap*) 0x000002529826fa50
+ Prev Bits: [0x00000252b6150000, 0x00000252bde50000)
+ Next Bits: [0x00000252bde50000, 0x00000252c5b50000)
+
+GC Heap History (0 events):
+No events
+
+Deoptimization events (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+Events (1 events):
+Event: 0.004 Loaded shared library C:\Program Files\BellSoft\LibericaJDK-15-Full\bin\java.dll
+
+
+Dynamic libraries:
+0x00007ff69c240000 - 0x00007ff69c24d000 	C:\Program Files\BellSoft\LibericaJDK-15-Full\bin\java.exe
+0x00007ff814240000 - 0x00007ff8144a7000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ff813b30000 - 0x00007ff813bf9000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ff811a40000 - 0x00007ff811e2f000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ff8118f0000 - 0x00007ff811a3b000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ffffd240000 - 0x00007ffffd258000 	C:\Program Files\BellSoft\LibericaJDK-15-Full\bin\jli.dll
+0x00007ffffdc30000 - 0x00007ffffdc45000 	C:\Program Files\BellSoft\LibericaJDK-15-Full\bin\VCRUNTIME140.dll
+0x00007ff814030000 - 0x00007ff8141f5000 	C:\WINDOWS\System32\USER32.dll
+0x00007ff811e40000 - 0x00007ff811e67000 	C:\WINDOWS\System32\win32u.dll
+0x00007ffffa1a0000 - 0x00007ffffa433000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.7309_none_3e05feeae336a044\COMCTL32.dll
+0x00007ff8135d0000 - 0x00007ff8135fb000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ff8114d0000 - 0x00007ff8115fc000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ff813520000 - 0x00007ff8135c9000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ff811420000 - 0x00007ff8114c3000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ff812f00000 - 0x00007ff812f31000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007fffecf20000 - 0x00007fffecfbb000 	C:\Program Files\BellSoft\LibericaJDK-15-Full\bin\msvcp140.dll
+0x00007fff32c80000 - 0x00007fff33810000 	C:\Program Files\BellSoft\LibericaJDK-15-Full\bin\server\jvm.dll
+0x00007ff813970000 - 0x00007ff813a24000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ff812f40000 - 0x00007ff812fe6000 	C:\WINDOWS\System32\sechost.dll
+0x00007ff813dd0000 - 0x00007ff813ee8000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ff813600000 - 0x00007ff813608000 	C:\WINDOWS\System32\PSAPI.DLL
+0x00007ffffdc50000 - 0x00007ffffdc5a000 	C:\WINDOWS\SYSTEM32\WSOCK32.dll
+0x00007ff809610000 - 0x00007ff809645000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ff800db0000 - 0x00007ff800dbb000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ff813d50000 - 0x00007ff813dc4000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ff810140000 - 0x00007ff81015b000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ffffe5c0000 - 0x00007ffffe5ca000 	C:\Program Files\BellSoft\LibericaJDK-15-Full\bin\jimage.dll
+0x00007ffff9bc0000 - 0x00007ffff9e02000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
+0x00007ff8123f0000 - 0x00007ff812776000 	C:\WINDOWS\System32\combase.dll
+0x00007ff813620000 - 0x00007ff8136f6000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ffff6720000 - 0x00007ffff675c000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
+0x00007ff811f30000 - 0x00007ff811fd5000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007ffff24b0000 - 0x00007ffff24d5000 	C:\Program Files\BellSoft\LibericaJDK-15-Full\bin\java.dll
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Program Files\BellSoft\LibericaJDK-15-Full\bin;C:\WINDOWS\SYSTEM32;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.7309_none_3e05feeae336a044;C:\Program Files\BellSoft\LibericaJDK-15-Full\bin\server
+
+VM Arguments:
+jvm_args: -Dfile.encoding=UTF-8 -Xms8000m -Xmx8000m 
+java_command: simrskhanza.SIMRSKhanza
+java_class_path (initial): C:\Lib\commons-codec-1.10.jar;C:\Lib\commons-codec-1.12.jar;C:\Lib\jasperreports-6.8.0.jar;C:\Lib\KhanzaSecurity16bit.jar;C:\Lib\RXTXcomm.jar;C:\Lib\SceneBuilderKit-8.2.0.jar;C:\Lib\TimingFramework-1.0.jar;C:\Lib\UsuLibrary.jar;C:\Lib\activation-1.1.1.jar;C:\Lib\ant-1.7.1.jar;C:\Lib\antlr-2.7.6.jar;C:\Lib\apache-httpcomponents-httpclient.jar;C:\Lib\appframework-1.0.3.jar;C:\Lib\asm-attrs.jar;C:\Lib\asm.jar;C:\Lib\barbecue-1.5-beta1.jar;C:\Lib\barcode4j-2.1.jar;C:\Lib\batik-anim-1.11.jar;C:\lib\okhttp-3.9.0.jar;C:\Lib\batik-anim-1.13.jar;C:\Lib\batik-awt-util-1.11.jar;C:\Lib\batik-awt-util-1.13.jar;C:\Lib\batik-bridge-1.11.jar;C:\Lib\batik-codec-1.11.jar;C:\Lib\batik-constants-1.11.jar;C:\Lib\batik-constants-1.13.jar;C:\Lib\batik-css-1.11.jar;C:\Lib\batik-css-1.13.jar;C:\Lib\batik-dom-1.11.jar;C:\Lib\batik-dom-1.13.jar;C:\Lib\batik-dom.jar;C:\Lib\batik-ext-1.11.jar;C:\Lib\batik-ext-1.13.jar;C:\Lib\batik-extension-1.11.jar;C:\Lib\batik-gui-util-1.11.jar;C:\Lib\batik-gvt-1.11.jar;C:\Lib\batik-i18n-1.11.jar;C:\Lib\batik-i18n-1.13.jar;C:\Lib\batik-parser-1.11.jar;C:\Lib\batik-parser-1.13.jar;C:\Lib\batik-rasterizer-1.11.jar;C:\Lib\batik-rasterizer-ext-1.11.jar;C:\Lib\batik-script-1.11.jar;C:\Lib\batik-shared-resources-1.13.jar;C:\Lib\batik-slideshow-1.11.jar;C:\Lib\batik-squiggle-1.11.jar;C:\Lib\batik-squiggle-ext-1.11.jar;C:\Lib\batik-svg-dom-1.11.jar;C:\Lib\batik-svg-dom-1.13.jar;C:\Lib\batik-svgbrowser-1.11.jar;C:\Lib\batik-svggen-1.11.jar;C:\Lib\batik-svgpp-1.11.jar;C:\Lib\batik-svgrasterizer-1.11.jar;C:\Lib\batik-swing-1.11.jar;C:\Lib\batik-transcoder-1.11.jar;C:\Lib\batik-ttf2svg-1.11.jar;C:\Lib\batik-util-1.11.jar;C:\Lib\batik-util-1.13.jar;C:\Lib\batik-util-1.8.jar;C:\Lib\batik-xml-1.11.jar;C:\Lib\batik-xml-1.13.jar;C:\Lib\bcel-5.2.jar;C:\Lib\beansbinding-1.2.1.jar;C:\Lib\bsh-2.0b4.jar;C:\Lib\bsh-2.1b5.jar;C:\Lib\calendar-doc.jar;C:\Lib\calendar-src.jar;C:\Lib\calendar.jar;C:\Lib\castor-1.2.jar;C:\Lib\castor-core-1.4.1.jar;C:\Lib\cgli
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 12                                        {product} {ergonomic}
+     uint ConcGCThreads                            = 4                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 15                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 4194304                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 8388608000                                {product} {command line}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 8388608000                                {product} {command line}
+   size_t MinHeapDeltaBytes                        = 4194304                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608000                                {product} {command line}
+    uintx NonNMethodCodeHeapSize                   = 7602480                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122027880                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122027880                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 8388608000                             {manageable} {ergonomic}
+     bool UseCompressedClassPointers               = true                                 {lp64_product} {ergonomic}
+     bool UseCompressedOops                        = true                                 {lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags
+ #1: stderr all=off uptime,level,tags
+
+Environment Variables:
+JAVA_HOME=C:\Program Files\BellSoft\LibericaJDK-15-Full
+PATH=C:\Program Files\Common Files\Oracle\Java\javapath;C:\Python312\Scripts\;C:\Python312\;C:\Program Files\BellSoft\LibericaJDK-15-Full\bin\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\ProgramData\chocolatey\bin;C:\Program Files\Git\cmd;C:\Users\khash\AppData\Local\Android\Sdk\platform-tools;C:\xampp\php;C:\ProgramData\ComposerSetup\bin;C:\Program Files\nodejs\;C:\Users\khash\AppData\Local\Android\Sdk\tools;C:\Users\khash\AppData\Local\Microsoft\WindowsApps;C:\Users\khash\AppData\Local\Programs\Microsoft VS Code\bin;C:\dev\flutter\bin;C:\Users\khash\AppData\Roaming\Composer\vendor\bin;C:\Users\khash\AppData\Roaming\npm
+USERNAME=PC_Hebat
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 151 Stepping 2, GenuineIntel
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 10 , 64 bit Build 26100 (10.0.26100.7623)
+OS uptime: 11 days 23:05 hours
+HyperV virtualization detected
+
+CPU: total 20 (initial active 20) (10 cores per cpu, 2 threads per core) family 6 model 151 stepping 2 microcode 0x2c, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, vzeroupper, avx, avx2, aes, clmul, erms, 3dnowpref, lzcnt, ht, tsc, tscinvbit, bmi1, bmi2, adx, sha, fma, clflush, clflushopt, clwb
+
+Memory: 4k page, system-wide physical 32539M (12021M free)
+TotalPageFile size 47762M (AvailPageFile size 208M)
+current process WorkingSet (physical memory assigned to process): 13M, peak: 13M
+current process commit charge ("private bytes"): 8216M, peak: 8341M
+
+vm_info: OpenJDK 64-Bit Server VM (15.0.2+10) for windows-amd64 JRE (15.0.2+10), built on Jan 21 2021 08:07:14 by "" with MS VC++ 15.9 (VS2017)
+
+END.

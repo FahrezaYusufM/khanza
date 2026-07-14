@@ -1,0 +1,543 @@
+<html>
+  <head><link href="file2.css" rel="stylesheet" type="text/css" /><table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'><tr class='isi2'><td valign='top' align='center'><font size='4' face='Tahoma'>RSJD dr. Amino Gondohutomo</font><br><font size='2' face='Tahoma'>REKAP KUNJUNGAN TAHUN 2025 <br><br></font></td></tr></table>
+    
+  </head>
+  <body>
+    <div style="display: grid">
+      <div style="background-color: #fff; background-image: null; background-repeat: repeat; background-attachment: scroll; background-position: null; padding-top: 16px; padding-right: 16px; padding-bottom: 16px; padding-left: 16px">
+        <table border="1" cellspacing="0" cellpadding="5">
+          <tr style="background-color: #e5e7eb; background-image: null; background-repeat: repeat; background-attachment: scroll; background-position: null">
+            <th>
+              NO
+            </th>
+            <th>
+              RUANG RAWAT INAP
+            </th>
+            <th>
+              KAPASITAS
+            </th>
+            <th>
+              JUMLAH
+            </th>
+          </tr>
+          <tr>
+            <td>
+              1
+            </td>
+            <td>
+              RUANGAN ARIMBI (I)
+            </td>
+            <td>
+              20
+            </td>
+            <td>
+              18
+            </td>
+          </tr>
+          <tr>
+            <td>
+              2
+            </td>
+            <td>
+              RUANGAN BROTOJOYO (II)
+            </td>
+            <td>
+              20
+            </td>
+            <td>
+              12
+            </td>
+          </tr>
+          <tr>
+            <td>
+              3
+            </td>
+            <td>
+              RUANGAN CITROANGGODO (III)
+            </td>
+            <td>
+              20
+            </td>
+            <td>
+              19
+            </td>
+          </tr>
+          <tr>
+            <td>
+              4
+            </td>
+            <td>
+              RUANGAN DEWARUCI (IV)
+            </td>
+            <td>
+              18
+            </td>
+            <td>
+              18
+            </td>
+          </tr>
+          <tr>
+            <td>
+              5
+            </td>
+            <td>
+              RUANGAN ENDROTENOYO (V)
+            </td>
+            <td>
+              20
+            </td>
+            <td>
+              17
+            </td>
+          </tr>
+          <tr>
+            <td>
+              6
+            </td>
+            <td>
+              RUANGAN GATUTKACA (VI)
+            </td>
+            <td>
+              20
+            </td>
+            <td>
+              20
+            </td>
+          </tr>
+          <tr>
+            <td>
+              7
+            </td>
+            <td>
+              RUANGAN HUDOWO (VII)
+            </td>
+            <td>
+              20
+            </td>
+            <td>
+              16
+            </td>
+          </tr>
+          <tr>
+            <td>
+              8
+            </td>
+            <td>
+              RUANGAN JANOKO (IX)
+            </td>
+            <td>
+              20
+            </td>
+            <td>
+              18
+            </td>
+          </tr>
+          <tr>
+            <td>
+              9
+            </td>
+            <td>
+              RUANGAN KRESNA (X) / UPIP
+            </td>
+            <td>
+              26
+            </td>
+            <td>
+              22
+            </td>
+          </tr>
+          <tr>
+            <td>
+              10
+            </td>
+            <td>
+              RUANGAN NAPZA
+            </td>
+            <td>
+              6
+            </td>
+            <td>
+              3
+            </td>
+          </tr>
+          <tr>
+            <td>
+              11
+            </td>
+            <td>
+              RUANGAN YUDISTIRA (LANTAI 4)
+            </td>
+            <td>
+              25
+            </td>
+            <td>
+              5
+            </td>
+          </tr>
+          <tr>
+            <td>
+              12
+            </td>
+            <td>
+              RUANGAN RIPD
+            </td>
+            <td>
+              24
+            </td>
+            <td>
+              11
+            </td>
+          </tr>
+          <tr>
+            <td>
+              13
+            </td>
+            <td>
+              RUANGAN RAMA SHINTA (LANTAI 3)
+            </td>
+            <td>
+              19
+            </td>
+            <td>
+              4
+            </td>
+          </tr>
+          <tr>
+            <td>
+              14
+            </td>
+            <td>
+              RUANGAN PERINATOLOGI
+            </td>
+            <td>
+              5
+            </td>
+            <td>
+              0
+            </td>
+          </tr>
+          <tr>
+            <td>
+              15
+            </td>
+            <td>
+              RUANG RAWAT INTENSIF (LANTAI 5)
+            </td>
+            <td>
+              5
+            </td>
+            <td>
+              1
+            </td>
+          </tr>
+          <tr>
+            <td>
+              16
+            </td>
+            <td>
+              RUANGAN ISOLASI (RAMASHINTA)
+            </td>
+            <td>
+              1
+            </td>
+            <td>
+              0
+            </td>
+          </tr>
+          <tr>
+            <td>
+              17
+            </td>
+            <td>
+              RUANGAN BISMA KOMORBID
+            </td>
+            <td>
+              16
+            </td>
+            <td>
+              7
+            </td>
+          </tr>
+          <tr>
+            <td>
+              18
+            </td>
+            <td>
+              RUANGAN SRIKANDI
+            </td>
+            <td>
+              29
+            </td>
+            <td>
+              24
+            </td>
+          </tr>
+          <tr>
+            <td>
+              19
+            </td>
+            <td>
+              RUANGAN BISMA
+            </td>
+            <td>
+              18
+            </td>
+            <td>
+              12
+            </td>
+          </tr>
+          <tr style="background-color: #f3f4f6; background-image: null; background-repeat: repeat; background-attachment: scroll; background-position: null">
+            <td colspan="2" align="right">
+              JUMLAH
+            </td>
+            <td>
+              332
+            </td>
+            <td>
+              227
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div style="display: flex">
+        <div style="background-color: #fff; background-image: null; background-repeat: repeat; background-attachment: scroll; background-position: null; padding-top: 16px; padding-right: 16px; padding-bottom: 16px; padding-left: 16px">
+          <table border="1" cellspacing="0" cellpadding="5">
+            <tr style="background-color: #e5e7eb; background-image: null; background-repeat: repeat; background-attachment: scroll; background-position: null">
+              <th>
+                NO.
+              </th>
+              <th>
+                POLIKLINIK
+              </th>
+              <th>
+                PAGI
+              </th>
+              <th>
+                SORE
+              </th>
+            </tr>
+            <tr>
+              <td>
+                1
+              </td>
+              <td>
+                POLI JIWA PSIKIATRI ANAK
+              </td>
+              <td>
+                2
+              </td>
+              <td>
+                3
+              </td>
+            </tr>
+            <tr>
+              <td>
+                2
+              </td>
+              <td>
+                POLI JIWA PSIKIATRI DEWASA
+              </td>
+              <td>
+                32
+              </td>
+              <td>
+                0
+              </td>
+            </tr>
+            <tr>
+              <td>
+                3
+              </td>
+              <td>
+                POLI JIWA PSIKIATRI GERIATRI
+              </td>
+              <td>
+                4
+              </td>
+              <td>
+                0
+              </td>
+            </tr>
+            <tr>
+              <td>
+                4
+              </td>
+              <td>
+                POLI REHABILITASI MEDIK
+              </td>
+              <td>
+                3
+              </td>
+              <td>
+                0
+              </td>
+            </tr>
+            <tr>
+              <td>
+                5
+              </td>
+              <td>
+                POLI KEBIDANAN DAN GINEKOLOGI
+              </td>
+              <td>
+                1
+              </td>
+              <td>
+                0
+              </td>
+            </tr>
+            <tr>
+              <td>
+                6
+              </td>
+              <td>
+                KLINIK ADIKSI
+              </td>
+              <td>
+                1
+              </td>
+              <td>
+                0
+              </td>
+            </tr>
+            <tr style="background-color: #f3f4f6; background-image: null; background-repeat: repeat; background-attachment: scroll; background-position: null">
+              <td colspan="2" align="right">
+                JUMLAH
+              </td>
+              <td>
+                43
+              </td>
+              <td>
+                3
+              </td>
+            </tr>
+            <tr style="background-color: #e5e7eb; background-image: null; background-repeat: repeat; background-attachment: scroll; background-position: null">
+              <th width="5%">
+                NO.
+              </th>
+              <th width="45%">
+                KATEGORI
+              </th>
+              <th width="25%">
+                PAGI
+              </th>
+              <th width="25%">
+                SORE
+              </th>
+            </tr>
+            <tr>
+              <td>
+                1
+              </td>
+              <td>
+                RAWAT JALAN
+              </td>
+              <td>
+                43
+              </td>
+              <td>
+                3
+              </td>
+            </tr>
+            <tr>
+              <td>
+                2
+              </td>
+              <td>
+                RAWAT INAP
+              </td>
+              <td>
+                0
+              </td>
+              <td>
+                0
+              </td>
+            </tr>
+            <tr style="background-color: #f3f4f6; background-image: null; background-repeat: repeat; background-attachment: scroll; background-position: null">
+              <td colspan="2" align="right">
+                JUMLAH
+              </td>
+              <td>
+                43
+              </td>
+              <td>
+                3
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div style="background-color: #fff; background-image: null; background-repeat: repeat; background-attachment: scroll; background-position: null; padding-top: 16px; padding-right: 16px; padding-bottom: 16px; padding-left: 16px">
+          <table border="1" cellspacing="0" cellpadding="5">
+            <tr style="background-color: #e5e7eb; background-image: null; background-repeat: repeat; background-attachment: scroll; background-position: null">
+              <th>
+                NO.
+              </th>
+              <th>
+                IGD
+              </th>
+              <th>
+                RAWAT JALAN
+              </th>
+              <th>
+                RAWAT INAP
+              </th>
+            </tr>
+            <tr>
+              <td>
+                1
+              </td>
+              <td>
+                PSIKIATRI
+              </td>
+              <td align="center">
+                0
+              </td>
+              <td align="center">
+                0
+              </td>
+            </tr>
+            <tr>
+              <td>
+                2
+              </td>
+              <td>
+                OBGYN
+              </td>
+              <td align="center">
+                0
+              </td>
+              <td align="center">
+                0
+              </td>
+            </tr>
+            <tr>
+              <td>
+                3
+              </td>
+              <td>
+                UMUM
+              </td>
+              <td align="center">
+                0
+              </td>
+              <td align="center">
+                0
+              </td>
+            </tr>
+            <tr style="background-color: #f3f4f6; background-image: null; background-repeat: repeat; background-attachment: scroll; background-position: null">
+              <td colspan="2" align="right">
+                JUMLAH
+              </td>
+              <td>
+                0
+              </td>
+              <td>
+                0
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

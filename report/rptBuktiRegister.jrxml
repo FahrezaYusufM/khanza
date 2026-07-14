@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 6.8.0-2ed8dfabb690ff337a5797129f2cd92902b0c87b  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" printOrder="Horizontal" pageWidth="550" pageHeight="421" columnWidth="486" leftMargin="32" rightMargin="32" topMargin="32" bottomMargin="32" uuid="d0658c1e-703f-4c39-a880-6beee67a6bc2">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="100"/>
+	<parameter name="namars" class="java.lang.String"/>
+	<parameter name="alamatrs" class="java.lang.String"/>
+	<parameter name="kotars" class="java.lang.String"/>
+	<parameter name="propinsirs" class="java.lang.String"/>
+	<parameter name="kontakrs" class="java.lang.String"/>
+	<parameter name="ket_pasien" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,pasien.no_tlp, reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.umur,poliklinik.nm_poli,
+reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg,
+reg_periksa.stts_daftar,penjab.png_jawab 
+from reg_periksa inner join dokter inner join pasien inner join poliklinik inner join penjab
+on reg_periksa.kd_dokter=dokter.kd_dokter and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_pj=penjab.kd_pj and reg_periksa.kd_poli=poliklinik.kd_poli]]>
+	</queryString>
+	<field name="no_reg" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="no_rawat" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tgl_registrasi" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="jam_reg" class="java.sql.Time">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="no_tlp" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="kd_dokter" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nm_dokter" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="no_rkm_medis" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nm_pasien" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="jk" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="umur" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nm_poli" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="p_jawab" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="almt_pj" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="hubunganpj" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="biaya_reg" class="java.lang.Double">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="stts_daftar" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="png_jawab" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="357" splitType="Stretch">
+			<property name="com.jaspersoft.studio.layout"/>
+			<textField>
+				<reportElement x="200" y="125" width="160" height="18" uuid="ee787be8-3b72-4a94-89fb-87746e849643"/>
+				<textElement>
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "+$F{nm_pasien}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="200" y="144" width="160" height="18" uuid="1cb83e6b-c2fa-4df8-b12a-ef9ec9fdad88"/>
+				<textElement>
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "+$F{no_rkm_medis}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="128" y="51" width="232" height="1" forecolor="#006666" uuid="d1d6afaf-c075-4e6a-a6d7-b19cf479bd07"/>
+				<graphicElement>
+					<pen lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="128" y="125" width="70" height="18" uuid="8d3f8960-5ba9-46df-8fcd-fb586dc2145a"/>
+				<textElement textAlignment="Left">
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Nama]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="128" y="144" width="70" height="18" uuid="bab19de4-f405-4c90-9297-381bec741773"/>
+				<textElement textAlignment="Left">
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[No.RM]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="138" y="34" width="222" height="15" uuid="6034ddd6-5559-4116-a1bd-f5204f768dd2"/>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{kontakrs}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="138" y="18" width="222" height="15" uuid="3a50b943-16a5-43f0-8517-581e4e177578"/>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{alamatrs}+", "+$P{kotars}+", "+$P{propinsirs}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="138" y="2" width="222" height="15" uuid="10c92f3a-c4ce-4838-940a-080f59b0c054"/>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{namars}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="128" y="165" width="70" height="18" uuid="7272a8da-9076-40d1-8255-a9583b3354ae"/>
+				<textElement textAlignment="Left">
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Alamat]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="200" y="165" width="160" height="18" uuid="b191dda6-68f0-4cce-a537-4467a51e7955"/>
+				<textElement>
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "+$F{almt_pj}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="128" y="54" width="232" height="18" uuid="651b40f5-defe-410d-8a9b-e025167c8ac3"/>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[ANTRIAN POLI]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="163" y="89" width="160" height="18" uuid="6454d451-9f33-47af-93fd-4521cf0ce6c1"/>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tgl_registrasi}+" "+$F{jam_reg}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="128" y="107" width="70" height="18" uuid="9ba7bd57-84b9-4997-9904-c97759a1918c"/>
+				<textElement textAlignment="Left">
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[No.Rawat]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="200" y="107" width="160" height="18" uuid="97d272b0-21a4-43ae-952c-6ba1f6855099"/>
+				<textElement>
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "+$F{no_rawat}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="128" y="183" width="70" height="18" uuid="f8b9fe16-ec18-4692-a2cf-c13ca39f697f"/>
+				<textElement textAlignment="Left">
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Umur]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="200" y="183" width="160" height="18" uuid="44579cca-3cb0-488e-9fa5-389f749bdc98"/>
+				<textElement>
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "+$F{umur}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="128" y="331" width="232" height="1" forecolor="#006666" uuid="dbc75f6c-f5b3-4875-b036-dc9356ed5962"/>
+				<graphicElement>
+					<pen lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="128" y="333" width="232" height="23" uuid="7b51d8df-31f6-4c37-a3f0-5f545a1a3515"/>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="9"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Terima Kasih Atas Kepercayaan Anda, Bawalah Kartu Berobat Setiap Berkunjung ke Rumah Sakit]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="200" y="219" width="160" height="18" uuid="5fba9a76-1c1b-4af1-999c-56e0752156eb"/>
+				<textElement>
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "+$F{nm_dokter}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="128" y="219" width="70" height="18" uuid="ec4fd24f-ac11-4078-8806-bf645c693c90"/>
+				<textElement textAlignment="Left">
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Dokter]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="128" y="201" width="70" height="18" uuid="44c1ce4d-b94d-4fcc-9ad2-fd5e7b305505"/>
+				<textElement textAlignment="Left">
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Poli]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="200" y="201" width="300" height="18" uuid="4fa09c3c-98a0-4340-8fb5-c7ee3f9a32d4"/>
+				<textElement>
+					<font fontName="Tahoma" size="11"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "+$F{nm_poli} + " (" +$F{png_jawab} + ") "]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="127" y="244" width="232" height="1" forecolor="#006666" uuid="6d007380-4bb9-4c66-bb07-5af4969dac5c"/>
+				<graphicElement>
+					<pen lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="128" y="254" width="70" height="20" uuid="527be42a-90cc-4e6b-8cc1-0fa227127c20"/>
+				<textElement textAlignment="Right">
+					<font fontName="Tahoma" size="9"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Tindakan :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="128" y="270" width="70" height="20" uuid="af8d8ab3-4c00-4eab-bd8b-386eaa303bda"/>
+				<textElement textAlignment="Right">
+					<font fontName="Tahoma" size="9"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Laboratorium :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="128" y="285" width="70" height="20" uuid="fadddea1-1a1e-4f7e-b3ab-bd00a6925a84"/>
+				<textElement textAlignment="Right">
+					<font fontName="Tahoma" size="9"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Radiologi :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="128" y="300" width="70" height="20" uuid="754c2afb-0eb3-4a28-ab12-97afe979b092"/>
+				<textElement textAlignment="Right">
+					<font fontName="Tahoma" size="9"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[USG :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="128" y="315" width="70" height="20" uuid="66b21935-c1cc-4945-9212-c8dcdaf15b16"/>
+				<textElement textAlignment="Right">
+					<font fontName="Tahoma" size="9"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Obat :]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="204" y="257" width="11" height="8" uuid="a3470bf7-9998-4e9a-bc87-c93de9585a03"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="204" y="272" width="11" height="8" uuid="732c12b5-b9df-4096-abb1-6d823f959c6d"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="204" y="288" width="11" height="8" uuid="10cdf858-5901-4363-bb86-09b7dd09772b"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="204" y="303" width="11" height="8" uuid="be8a7b06-9777-4a88-bc0e-5371971a29eb"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="204" y="317" width="11" height="8" uuid="d8de5c0d-ed6b-4976-8dcb-714ff0637207"/>
+			</rectangle>
+			<line>
+				<reportElement x="221" y="266" width="128" height="1" uuid="ae81934a-6835-4f20-b0d1-5877a49aa21e"/>
+			</line>
+			<line>
+				<reportElement x="221" y="280" width="128" height="1" uuid="fe1cda60-6794-4c52-b88c-e1127fb63772"/>
+			</line>
+			<line>
+				<reportElement x="221" y="295" width="128" height="1" uuid="50001e08-7760-420c-855a-f9a0fc9a5eed"/>
+			</line>
+			<line>
+				<reportElement x="221" y="311" width="128" height="1" uuid="921f46db-31d8-4eda-b42b-e9b2a50227f9"/>
+			</line>
+			<line>
+				<reportElement x="221" y="324" width="128" height="1" uuid="d9e9af00-36b5-42cf-8f3b-09a9c624fe27"/>
+			</line>
+			<staticText>
+				<reportElement x="297" y="246" width="53" height="11" uuid="4741fd25-55d5-41f8-8273-4d58de934fde"/>
+				<textElement textAlignment="Right">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Keterangan]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="163" y="65" width="160" height="24" uuid="59b50755-02dc-4de1-bf83-944fdae1622f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="12" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_reg}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="370" y="0" width="120" height="80" uuid="cd97fdf3-6337-4517-9e39-90c0825b87bf">
+					<printWhenExpression><![CDATA[!$P{ket_pasien}.equals("Non Fast Track")]]></printWhenExpression>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="24" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Non Fast Track".equals($P{ket_pasien}) ? " " : "Fast Track"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="370" y="70" width="120" height="45" uuid="b35a54ba-ff48-428b-b19a-cb6413e296a0">
+					<printWhenExpression><![CDATA[!$P{ket_pasien}.equals("Non Fast Track")]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="12" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Non Fast Track".equals($P{ket_pasien}) ? "" : "( " + $P{ket_pasien} + " ) "]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

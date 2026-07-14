@@ -1,0 +1,713 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+/*
+ * DlgLhtBiaya.java
+ *
+ * Created on 12 Jul 10, 16:21:34
+ */
+
+package laporan;
+
+import fungsi.WarnaTable;
+import fungsi.batasInput;
+import fungsi.koneksiDB;
+import fungsi.sekuel;
+import fungsi.validasi;
+import fungsi.akses;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.event.KeyEvent;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.HashMap;
+import java.util.Map;
+import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.event.DocumentEvent;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableColumn;
+
+/**
+ *
+ * @author perpustakaan
+ */
+public final class DlgReadmision extends javax.swing.JDialog {
+    private final DefaultTableModel tabMode;
+    private Connection koneksi=koneksiDB.condb();
+    private sekuel Sequel=new sekuel();
+    private validasi Valid=new validasi();
+    private PreparedStatement ps;
+    private ResultSet rs;
+    private int i=0,limabelas=0,tigapuluh=0,satujam=0,lebihsatujam=0;
+    private double totaljam=0;   
+    /** Creates new form DlgLhtBiaya
+     * @param parent
+     * @param modal */
+    public DlgReadmision(java.awt.Frame parent, boolean modal) {
+        super(parent, modal);
+        initComponents();
+        this.setLocation(8,1);
+//        setSize(885,674);
+
+        Object[] rowRwJlDr={
+            "No.","No.RM","Nama Pasien","Alamat","Jangka Waktu","Stts Pulang Terakhir","Tanggal Keluar","Masuk Kembali", "Ruangan"
+//            "No.","No.RM","Nama Pasien","Alamat","Wilayah","Cara Bayar","Umur","Ruangan",
+//            "TGL Keluar","Masuk Lagi","Jangka Waktu","Diagnosa Masuk"
+        };
+        tabMode=new DefaultTableModel(null,rowRwJlDr){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+        };
+        tbBangsal.setModel(tabMode);
+        //tbBangsal.setDefaultRenderer(Object.class, new WarnaTable(jPanel2.getBackground(),tbBangsal.getBackground()));
+        tbBangsal.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbBangsal.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        BtnPrint.setVisible(false);
+
+        for (i = 0; i < 9; i++) {
+            TableColumn column = tbBangsal.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(35);
+            }else if(i==1){
+                column.setPreferredWidth(70);
+            }else if(i==2){
+                column.setPreferredWidth(175);
+            }else if(i==3){
+                column.setPreferredWidth(175);
+            }else if(i==4){
+                column.setPreferredWidth(75);
+            }
+            else if(i==5){
+                column.setPreferredWidth(175);
+            }
+            else if(i==6){
+//                column.setMinWidth(0);
+//                column.setMaxWidth(0);
+                column.setPreferredWidth(175);
+
+            }
+            else if(i==7){
+//                column.setPreferredWidth(120);
+//                column.setMinWidth(0);
+//                column.setMaxWidth(0);
+                column.setPreferredWidth(150);
+
+            }
+            else if(i==8){
+                column.setPreferredWidth(250);
+            }
+//            else if(i==9){
+//                column.setPreferredWidth(250);
+//            }
+//            else if(i==9){
+//                column.setPreferredWidth(120);
+//            }
+//            else if(i==10){
+//                column.setPreferredWidth(80);
+//            }
+//            else if(i==11){
+//                column.setPreferredWidth(175);
+//            }
+        }
+        tbBangsal.setDefaultRenderer(Object.class, new WarnaTable());
+
+        TKd.setDocument(new batasInput((byte)20).getKata(TKd));
+        TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        if(koneksiDB.CARICEPAT().equals("aktif")){
+            TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
+                @Override
+                public void insertUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        tampil();
+                    }
+                }
+                @Override
+                public void removeUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        tampil();
+                    }
+                }
+                @Override
+                public void changedUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        tampil();
+                    }
+                }
+            });
+        }  
+    }    
+
+    /** This method is called from within the constructor to
+     * initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is
+     * always regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        TKd = new widget.TextBox();
+        internalFrame1 = new widget.InternalFrame();
+        Scroll = new widget.ScrollPane();
+        tbBangsal = new widget.Table();
+        panelGlass5 = new widget.panelisi();
+        label11 = new widget.Label();
+        CMbGd = new widget.ComboBox();
+        label12 = new widget.Label();
+        CMbGd1 = new widget.ComboBox();
+        jLabel6 = new widget.Label();
+        TCari = new widget.TextBox();
+        BtnCari = new widget.Button();
+        BtnAll = new widget.Button();
+        label1 = new widget.Label();
+        Jumlah = new widget.Label();
+        jLabel7 = new widget.Label();
+        BtnPrint = new widget.Button();
+        BtnKeluar = new widget.Button();
+
+        TKd.setForeground(new java.awt.Color(255, 255, 255));
+        TKd.setName("TKd"); // NOI18N
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setUndecorated(true);
+        setResizable(false);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowActivated(java.awt.event.WindowEvent evt) {
+                formWindowActivated(evt);
+            }
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
+            }
+        });
+
+        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ READMISION ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame1.setName("internalFrame1"); // NOI18N
+        internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
+
+        Scroll.setName("Scroll"); // NOI18N
+        Scroll.setOpaque(true);
+
+        tbBangsal.setName("tbBangsal"); // NOI18N
+        tbBangsal.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tbBangsalMouseClicked(evt);
+            }
+        });
+        tbBangsal.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                tbBangsalKeyPressed(evt);
+            }
+        });
+        Scroll.setViewportView(tbBangsal);
+
+        internalFrame1.add(Scroll, java.awt.BorderLayout.CENTER);
+
+        panelGlass5.setName("panelGlass5"); // NOI18N
+        panelGlass5.setPreferredSize(new java.awt.Dimension(55, 55));
+        panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
+
+        label11.setText("Bulan : ");
+        label11.setName("label11"); // NOI18N
+        label11.setPreferredSize(new java.awt.Dimension(50, 23));
+        panelGlass5.add(label11);
+
+        CMbGd.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12" }));
+        CMbGd.setName("CMbGd"); // NOI18N
+        CMbGd.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CMbGdActionPerformed(evt);
+            }
+        });
+        panelGlass5.add(CMbGd);
+
+        label12.setText("Tahun : ");
+        label12.setName("label12"); // NOI18N
+        label12.setPreferredSize(new java.awt.Dimension(50, 23));
+        panelGlass5.add(label12);
+
+        CMbGd1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "2023", "2024", "2025", "2026", "2027", "2028", "2028", "2030" }));
+        CMbGd1.setName("CMbGd1"); // NOI18N
+        CMbGd1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CMbGd1ActionPerformed(evt);
+            }
+        });
+        panelGlass5.add(CMbGd1);
+
+        jLabel6.setText("Key Word :");
+        jLabel6.setName("jLabel6"); // NOI18N
+        jLabel6.setPreferredSize(new java.awt.Dimension(60, 23));
+        panelGlass5.add(jLabel6);
+
+        TCari.setName("TCari"); // NOI18N
+        TCari.setPreferredSize(new java.awt.Dimension(155, 23));
+        TCari.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                TCariKeyPressed(evt);
+            }
+        });
+        panelGlass5.add(TCari);
+
+        BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
+        BtnCari.setMnemonic('2');
+        BtnCari.setToolTipText("Alt+2");
+        BtnCari.setName("BtnCari"); // NOI18N
+        BtnCari.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnCari.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCariActionPerformed(evt);
+            }
+        });
+        BtnCari.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnCariKeyPressed(evt);
+            }
+        });
+        panelGlass5.add(BtnCari);
+
+        BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
+        BtnAll.setMnemonic('M');
+        BtnAll.setToolTipText("Alt+M");
+        BtnAll.setName("BtnAll"); // NOI18N
+        BtnAll.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnAll.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnAllActionPerformed(evt);
+            }
+        });
+        BtnAll.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnAllKeyPressed(evt);
+            }
+        });
+        panelGlass5.add(BtnAll);
+
+        label1.setText("Jumlah Data :");
+        label1.setName("label1"); // NOI18N
+        panelGlass5.add(label1);
+
+        Jumlah.setText("0");
+        Jumlah.setName("Jumlah"); // NOI18N
+        panelGlass5.add(Jumlah);
+
+        jLabel7.setName("jLabel7"); // NOI18N
+        jLabel7.setPreferredSize(new java.awt.Dimension(30, 23));
+        panelGlass5.add(jLabel7);
+
+        BtnPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
+        BtnPrint.setMnemonic('T');
+        BtnPrint.setText("Cetak");
+        BtnPrint.setToolTipText("Alt+T");
+        BtnPrint.setName("BtnPrint"); // NOI18N
+        BtnPrint.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnPrint.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnPrintActionPerformed(evt);
+            }
+        });
+        BtnPrint.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnPrintKeyPressed(evt);
+            }
+        });
+        panelGlass5.add(BtnPrint);
+
+        BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
+        BtnKeluar.setMnemonic('K');
+        BtnKeluar.setText("Keluar");
+        BtnKeluar.setToolTipText("Alt+K");
+        BtnKeluar.setName("BtnKeluar"); // NOI18N
+        BtnKeluar.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnKeluar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnKeluarActionPerformed(evt);
+            }
+        });
+        BtnKeluar.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnKeluarKeyPressed(evt);
+            }
+        });
+        panelGlass5.add(BtnKeluar);
+
+        internalFrame1.add(panelGlass5, java.awt.BorderLayout.PAGE_END);
+
+        getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            //TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            
+            Map<String, Object> param = new HashMap<>();         
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());   
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+//            param.put("tanggal1",Valid.SetTgl(Tgl1.getSelectedItem()+""));   
+//            param.put("tanggal2",Valid.SetTgl(Tgl2.getSelectedItem()+""));   
+            param.put("parameter","%"+TCari.getText().trim()+"%");    
+            param.put("limabelas",""+limabelas);  
+            param.put("rata",""+Valid.SetAngka6(totaljam/(i-1)));
+            param.put("tigapuluh",""+tigapuluh);  
+            param.put("satujam",""+satujam);  
+            param.put("lebihsatujam",""+lebihsatujam);  
+            Valid.MyReport("rptPelayananRalan.jasper",param,"::[ Laporan Data Pelayanan Rawat Jalan ]::");
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+}//GEN-LAST:event_BtnPrintActionPerformed
+
+    private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPrintKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnPrintActionPerformed(null);
+        }else{
+            //Valid.pindah(evt, BtnHapus, BtnAll);
+        }
+}//GEN-LAST:event_BtnPrintKeyPressed
+
+    private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
+        dispose();
+}//GEN-LAST:event_BtnKeluarActionPerformed
+
+    private void BtnKeluarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnKeluarKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            dispose();
+        }else{Valid.pindah(evt,BtnKeluar,TKd);}
+}//GEN-LAST:event_BtnKeluarKeyPressed
+
+    private void tbBangsalMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbBangsalMouseClicked
+        if(tabMode.getRowCount()!=0){
+            try {
+//                getData();
+            } catch (java.lang.NullPointerException e) {
+            }
+        }
+}//GEN-LAST:event_tbBangsalMouseClicked
+
+    private void tbBangsalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbBangsalKeyPressed
+        if(tabMode.getRowCount()!=0){
+            if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
+                try {
+//                    getData();
+                } catch (java.lang.NullPointerException e) {
+                }
+            }
+        }
+}//GEN-LAST:event_tbBangsalKeyPressed
+
+private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
+       tampil();
+       Jumlah.setText(""+tabMode.getRowCount());
+}//GEN-LAST:event_BtnCariActionPerformed
+
+private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
+            tampil();
+            this.setCursor(Cursor.getDefaultCursor());
+        }else{
+            Valid.pindah(evt, TKd, BtnPrint);
+        }
+}//GEN-LAST:event_BtnCariKeyPressed
+
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        tampil();
+    }//GEN-LAST:event_formWindowOpened
+
+    private void TCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_ENTER){
+            BtnCariActionPerformed(null);
+        }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
+            BtnCari.requestFocus();
+        }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
+            BtnKeluar.requestFocus();
+        }
+    }//GEN-LAST:event_TCariKeyPressed
+
+    private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
+           TCari.setText("");
+           tampil();
+    }//GEN-LAST:event_BtnAllActionPerformed
+
+    private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnAllActionPerformed(null);
+        }else{
+        }
+    }//GEN-LAST:event_BtnAllKeyPressed
+
+    private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
+        tampil();
+        Jumlah.setText(""+tabMode.getRowCount());
+    }//GEN-LAST:event_formWindowActivated
+
+    private void CMbGdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CMbGdActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CMbGdActionPerformed
+
+    private void CMbGd1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CMbGd1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CMbGd1ActionPerformed
+
+    /**
+    * @param args the command line arguments
+    */
+    public static void main(String args[]) {
+        java.awt.EventQueue.invokeLater(() -> {
+            DlgReadmision dialog = new DlgReadmision(new javax.swing.JFrame(), true);
+            dialog.addWindowListener(new java.awt.event.WindowAdapter() {
+                @Override
+                public void windowClosing(java.awt.event.WindowEvent e) {
+                    System.exit(0);
+                }
+            });
+            dialog.setVisible(true);
+        });
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.Button BtnAll;
+    private widget.Button BtnCari;
+    private widget.Button BtnKeluar;
+    private widget.Button BtnPrint;
+    private widget.ComboBox CMbGd;
+    private widget.ComboBox CMbGd1;
+    private widget.Label Jumlah;
+    private widget.ScrollPane Scroll;
+    private widget.TextBox TCari;
+    private widget.TextBox TKd;
+    private widget.InternalFrame internalFrame1;
+    private widget.Label jLabel6;
+    private widget.Label jLabel7;
+    private widget.Label label1;
+    private widget.Label label11;
+    private widget.Label label12;
+    private widget.panelisi panelGlass5;
+    private widget.Table tbBangsal;
+    // End of variables declaration//GEN-END:variables
+
+    public void tampil(){        
+        try{   
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
+            Valid.tabelKosong(tabMode);   
+            limabelas=0;
+            tigapuluh=0;
+            satujam=0;
+            lebihsatujam=0;
+            ps=koneksi.prepareStatement(
+                    "SELECT \n" +
+"    p.no_rkm_medis,\n" +
+"    p.nm_pasien,\n" +
+"    p.alamat,\n" +
+"    ki1.tgl_keluar,\n" +
+"    ki2.tgl_masuk,\n" +
+"    DATEDIFF(ki2.tgl_masuk, ki1.tgl_keluar) AS selisih_hari_readmission,\n" +
+"    ki1.stts_pulang,\n" +
+"    CONCAT(b.nm_bangsal, ' ', k.golkamar) AS kamar\n" +
+"FROM \n" +
+"    kamar_inap ki1\n" +
+"JOIN \n" +
+"    reg_periksa rp1 ON ki1.no_rawat = rp1.no_rawat\n" +
+"JOIN \n" +
+"    pasien p ON rp1.no_rkm_medis = p.no_rkm_medis\n" +
+"JOIN \n" +
+"    kamar k ON ki1.kd_kamar = k.kd_kamar\n" +
+"JOIN \n" +
+"    bangsal b ON k.kd_bangsal = b.kd_bangsal\n" +
+"JOIN \n" +
+"    kamar_inap ki2 ON ki1.no_rawat <> ki2.no_rawat \n" +
+"    AND rp1.no_rkm_medis = (SELECT rp2.no_rkm_medis \n" +
+"                            FROM reg_periksa rp2 \n" +
+"                            WHERE rp2.no_rawat = ki2.no_rawat)\n" +
+"WHERE \n" +
+"    ki1.tgl_keluar IS NOT NULL \n" +
+"    AND ki2.tgl_masuk IS NOT NULL\n" +
+"    AND DATEDIFF(ki2.tgl_masuk, ki1.tgl_keluar) > 0 \n" +
+"    AND DATEDIFF(ki2.tgl_masuk, ki1.tgl_keluar) <= 30\n" +
+"    AND ki1.stts_pulang NOT IN ('Rujuk', 'APS', '-', '', 'Pindah Kamar', 'Status Belum Lengkap', 'Isoman', 'Lain-lain', 'Dropping')\n" +
+"    AND ki2.stts_pulang NOT IN ('Rujuk', 'APS', '-', '', 'Pindah Kamar', 'Status Belum Lengkap', 'Isoman', 'Lain-lain', 'Dropping')\n" +
+"   AND MONTH(ki2.tgl_masuk) = ? "+
+"   AND YEAR(ki2.tgl_masuk) = ? "+
+"ORDER BY \n" +
+"    p.no_rkm_medis, ki1.tgl_keluar;"
+                    
+                    
+//                    "SELECT no_rkm_medis, nm_pasien, alamat, selisih_hari_readmission, stts_pulang, tgl_keluar, tgl_masuk, kamar_pasien  " +
+//"	 FROM  " +
+//"	 (SELECT no_rkm_medis, no_rawat, tgl_keluar, tgl_masuk, nm_pasien, alamat, stts_pulang, kamar_pasien,  " +
+//"           DATEDIFF(tgl_masuk, LAG(tgl_keluar) OVER (PARTITION BY no_rkm_medis ORDER BY tgl_masuk)) AS selisih_hari_readmission,  " +
+//"           ROW_NUMBER() OVER (PARTITION BY no_rkm_medis ORDER BY tgl_masuk ASC) AS row_num  " +
+//"    FROM  " +
+//"	 (SELECT CONCAT(bangsal.nm_bangsal, ' ', kamar.golkamar) AS kamar_pasien,reg_periksa.no_rkm_medis, reg_periksa.no_rawat, kamar_inap.tgl_keluar, kamar_inap.stts_pulang, kamar_inap.tgl_masuk, pasien.nm_pasien, pasien.alamat  " +
+//"        FROM reg_periksa  " +
+//"		  LEFT OUTER JOIN kamar_inap ON kamar_inap.no_rawat = reg_periksa.no_rawat  " +
+//"		  INNER JOIN pasien ON pasien.no_rkm_medis = reg_periksa.no_rkm_medis  " +
+//"		  INNER JOIN kamar ON kamar.kd_kamar = kamar_inap.kd_kamar " +
+//"		  INNER JOIN bangsal ON bangsal.kd_bangsal = kamar.kd_bangsal " +
+//"        WHERE reg_periksa.no_rkm_medis IN  " +
+//"		  (SELECT reg_periksa.no_rkm_medis FROM kamar_inap  " +
+//"		  INNER JOIN reg_periksa ON kamar_inap.no_rawat = reg_periksa.no_rawat  " +
+//"		  GROUP BY reg_periksa.no_rkm_medis  " +
+//"		  HAVING COUNT(reg_periksa.no_rkm_medis) > 1)  " +
+//"        AND kamar_inap.tgl_keluar IS NOT NULL  " +
+//"		  AND kamar_inap.tgl_keluar <> '0'  " +
+//"		  AND kamar_inap.stts_pulang NOT IN ('Rujuk', 'APS', '', '-', 'Pindah Kamar', 'Status Belum Lengkap', 'Isoman', 'Lain-lain', 'Dropping')  " +
+//"    ) AS subquery) AS filtered_data  " +
+//"	 WHERE row_num > 1  " +
+//"	 AND selisih_hari_readmission > 0  " +
+//"	 AND selisih_hari_readmission IS NOT NULL  " +
+//"	 AND MONTH(tgl_masuk) = ?  " +
+//"	 AND YEAR(tgl_masuk) = ?  " +
+//"	 AND selisih_hari_readmission < 30;"
+                    
+                    
+                    
+//            "SELECT no_rkm_medis, nm_pasien, alamat, selisih_hari_readmission, stts_pulang FROM (SELECT no_rkm_medis, no_rawat, tgl_keluar, tgl_masuk, nm_pasien, alamat, stts_pulang, "+
+//           "DATEDIFF(tgl_masuk, LAG(tgl_keluar) OVER (PARTITION BY no_rkm_medis ORDER BY tgl_masuk)) AS selisih_hari_readmission, "+
+//           "ROW_NUMBER() OVER (PARTITION BY no_rkm_medis ORDER BY tgl_masuk ASC) AS row_num "+
+//    "FROM (SELECT reg_periksa.no_rkm_medis, reg_periksa.no_rawat, kamar_inap.tgl_keluar, kamar_inap.stts_pulang, kamar_inap.tgl_masuk, pasien.nm_pasien, pasien.alamat "+
+//        "FROM reg_periksa LEFT OUTER JOIN kamar_inap ON kamar_inap.no_rawat = reg_periksa.no_rawat INNER JOIN pasien ON pasien.no_rkm_medis = reg_periksa.no_rkm_medis "+
+//        "WHERE reg_periksa.no_rkm_medis IN (SELECT reg_periksa.no_rkm_medis FROM kamar_inap INNER JOIN reg_periksa ON kamar_inap.no_rawat = reg_periksa.no_rawat GROUP BY reg_periksa.no_rkm_medis HAVING COUNT(reg_periksa.no_rkm_medis) > 1) "+
+//        "AND kamar_inap.tgl_keluar IS NOT NULL AND kamar_inap.tgl_keluar <> '0' AND kamar_inap.stts_pulang NOT IN ('Rujuk', 'APS', '+', '-', 'Pindah Kamar', 'Status Belum Lengkap', 'Isoman', 'Lain-lain', 'Dropping') "+
+//    ") AS subquery) AS filtered_data WHERE row_num > 1 AND selisih_hari_readmission > 0 AND selisih_hari_readmission IS NOT NULL AND MONTH(tgl_masuk) = ? AND YEAR(tgl_masuk) = ? AND selisih_hari_readmission < 30;"
+                    
+                    
+                    
+                    
+//                    "SELECT no_rkm_medis, nm_pasien, alamat, selisih_hari_readmission, stts_pulang\n" +
+//"	FROM (SELECT no_rkm_medis, no_rawat, tgl_keluar, tgl_masuk, nm_pasien, alamat, stts_pulang,\n" +
+//"	    DATEDIFF(tgl_masuk, LAG(tgl_keluar) OVER (PARTITION BY no_rkm_medis ORDER BY tgl_masuk)) AS selisih_hari_readmission,\n" +
+//"	    ROW_NUMBER() OVER (PARTITION BY no_rkm_medis ORDER BY tgl_masuk ASC) AS row_num\n" +
+//"	  FROM (SELECT reg_periksa.no_rkm_medis, reg_periksa.no_rawat, kamar_inap.tgl_keluar, kamar_inap.stts_pulang, kamar_inap.tgl_masuk,\n" +
+//"	      pasien.nm_pasien, pasien.alamat FROM reg_periksa\n" +
+//"	    LEFT OUTER JOIN kamar_inap ON kamar_inap.no_rawat = reg_periksa.no_rawat\n" +
+//"	    INNER JOIN pasien ON pasien.no_rkm_medis = reg_periksa.no_rkm_medis\n" +
+//"	    WHERE reg_periksa.no_rkm_medis IN (SELECT reg_periksa.no_rkm_medis FROM kamar_inap\n" +
+//"	      INNER JOIN reg_periksa ON kamar_inap.no_rawat = reg_periksa.no_rawat\n" +
+//"	      GROUP BY reg_periksa.no_rkm_medis\n" +
+//"	      HAVING COUNT(reg_periksa.no_rkm_medis) > 1)\n" +
+//"	    AND kamar_inap.tgl_keluar IS NOT NULL AND kamar_inap.tgl_keluar <> '0' AND kamar_inap.stts_pulang \n" +
+//"		 NOT IN ('Rujuk', 'APS', '+', '-', 'Pindah Kamar', 'Status Belum Lengkap', 'Isoman', 'Lain-lain', 'Dropping')\n" +
+//"	  ) AS subquery) AS filtered_data WHERE row_num > 1\n" +
+                    
+                    
+                    
+//"	  AND selisih_hari_readmission > 0 AND selisih_hari_readmission IS NOT NULL;"
+//                    "SELECT no_rkm_medis, nm_pasien, alamat, selisih_hari_readmission\n" +
+//                    "FROM ( SELECT no_rkm_medis, no_rawat, tgl_keluar, tgl_masuk, nm_pasien, alamat,\n" +
+//                    "DATEDIFF(tgl_masuk, LAG(tgl_keluar) OVER (PARTITION BY no_rkm_medis ORDER BY tgl_masuk)) AS selisih_hari_readmission,\n" +
+//                    "ROW_NUMBER() OVER (PARTITION BY no_rkm_medis ORDER BY tgl_masuk ASC) AS row_num FROM (SELECT\n" +
+//                    "reg_periksa.no_rkm_medis, reg_periksa.no_rawat, kamar_inap.tgl_keluar, kamar_inap.tgl_masuk, pasien.nm_pasien, pasien.alamat\n" +
+//                    "FROM reg_periksa\n" +
+//                    "LEFT OUTER JOIN kamar_inap ON kamar_inap.no_rawat = reg_periksa.no_rawat INNER JOIN pasien ON pasien.no_rkm_medis = reg_periksa.no_rkm_medis\n" +
+//                    "WHERE reg_periksa.no_rkm_medis IN (SELECT reg_periksa.no_rkm_medis FROM kamar_inap INNER JOIN reg_periksa ON kamar_inap.no_rawat = reg_periksa.no_rawat\n" +
+//                    "GROUP BY reg_periksa.no_rkm_medis HAVING COUNT(reg_periksa.no_rkm_medis) > 1)\n" +
+//                    "AND kamar_inap.tgl_keluar IS NOT NULL AND kamar_inap.tgl_keluar <> '0' ) AS subquery) AS filtered_data\n" +
+//                    "WHERE row_num > 1 AND selisih_hari_readmission > 0 AND selisih_hari_readmission IS NOT NULL;"
+
+//                    New Old
+//"WITH ReAdmission AS (" +
+//    "SELECT reg_periksa.no_rawat, pasien.no_rkm_medis, pasien.nm_pasien, reg_periksa.tgl_registrasi, kamar_inap.tgl_keluar, " +
+//    "LAG(kamar_inap.tgl_keluar) OVER (PARTITION BY reg_periksa.no_rawat ORDER BY reg_periksa.tgl_registrasi) AS tgl_keluar_sebelumnya " +
+//    "FROM reg_periksa " +
+//    "INNER JOIN pasien ON reg_periksa.no_rkm_medis = pasien.no_rkm_medis " +
+//    "INNER JOIN kamar_inap ON kamar_inap.no_rawat = reg_periksa.no_rawat) " +
+//    "SELECT no_rawat, no_rkm_medis, nm_pasien, tgl_keluar, DATEDIFF(tgl_keluar_sebelumnya, tgl_keluar) AS selisih_hari_readmisi " +
+//    "FROM ReAdmission WHERE tgl_keluar_sebelumnya IS NOT NULL AND DATEDIFF(tgl_keluar_sebelumnya, tgl_keluar) < 30;"
+            );
+
+//                "where reg_periksa.tgl_registrasi between ? and ? and poliklinik.nm_poli like ? or " +
+//                "reg_periksa.tgl_registrasi between ? and ? and dokter.nm_dokter like ? or " +
+//                "reg_periksa.tgl_registrasi between ? and ? and reg_periksa.no_rkm_medis like ? or " +
+//                "reg_periksa.tgl_registrasi between ? and ? and pasien.nm_pasien like ?  "+
+//                "order by reg_periksa.tgl_registrasi,reg_periksa.jam_reg");
+//                    "SELECT no_rkm_medis FROM no_reg,no_rawat,tgl_registrasi,jam_reg,kd_dokter,no_rkm_medis,kd_poli,p_jawab,almt_pj,hubunganpj,biaya_reg,"+
+//                    "stts,stts_daftar,status_lanjut,kd_pj,umurdaftar,sttsumur,status_bayar,status_poli WHERE status_lanjut = 'Ranap' GROUP BY no_rkm_medis "+
+//                    "HAVING COUNT(reg_periksa.no_rkm_medis) > 1");
+                    
+            try {
+                ps.setString(1,CMbGd.getSelectedItem()+"");
+                ps.setString(2,CMbGd1.getSelectedItem()+"");
+//                System.out.println(CMbGd.getSelectedItem());
+//                ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+//                ps.setString(3,"%"+TCari.getText().trim()+"%");
+//                ps.setString(4,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+//                ps.setString(5,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+//                ps.setString(6,"%"+TCari.getText().trim()+"%");
+//                ps.setString(7,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+//                ps.setString(8,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+//                ps.setString(9,"%"+TCari.getText().trim()+"%");
+//                ps.setString(10,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+//                ps.setString(11,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+//                ps.setString(12,"%"+TCari.getText().trim()+"%");
+                rs=ps.executeQuery();
+                i=1;  
+                totaljam=0;
+                while(rs.next()){
+                    tabMode.addRow(new Object[]{
+                        i++,rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(6),rs.getString(7),rs.getString(4),rs.getString(5),rs.getString(8)
+                    });
+//                    i++;
+//                    totaljam=totaljam+rs.getDouble(9);
+//                    if(rs.getDouble(9)<=15){
+//                        limabelas++;
+//                    }else if((rs.getDouble(9)>15)&&(rs.getDouble(9)<=30)){
+//                        tigapuluh++;
+//                    }else if((rs.getDouble(9)>30)&&(rs.getDouble(9)<=60)){
+//                        satujam++;
+//                    }else if(rs.getDouble(9)>60){
+//                        lebihsatujam++;
+//                    }
+                }               
+//                if(totaljam>0){
+//                    tabMode.addRow(new Object[]{
+//                        "","","Rata-rata (Menit)",": ","","","",""+Valid.SetAngka6(totaljam/(i-1))
+//                    });
+//                    tabMode.addRow(new Object[]{
+//                        "","","0 - 15 Menit",": ","","","",""+limabelas
+//                    });
+//                    tabMode.addRow(new Object[]{
+//                        "","",">15 - <=30 Menit",": ","","","",""+tigapuluh
+//                    });
+//                    tabMode.addRow(new Object[]{
+//                        "","",">30 - <=60 Menit",": ","","","",""+satujam
+//                    });
+//                    tabMode.addRow(new Object[]{
+//                        "","",">60 Menit",": ","","","",""+lebihsatujam
+//                    });
+//                }                    
+            } catch (Exception e) {
+                System.out.println("laporan.DlgPelayananRalan.tampil() : "+e);
+            } 
+//            finally{
+//                if(rs!=null){
+//                    rs.close();
+//                }
+//                if(ps!=null){
+//                    ps.close();
+//                }
+//            }
+            this.setCursor(Cursor.getDefaultCursor());
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }
+    }
+
+    private void getData() {
+        int row=tbBangsal.getSelectedRow();
+        if(row!= -1){
+            TKd.setText(tabMode.getValueAt(row,0).toString());
+        }
+    }
+}

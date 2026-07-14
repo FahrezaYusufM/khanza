@@ -1,0 +1,733 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 6.8.0-2ed8dfabb690ff337a5797129f2cd92902b0c87b  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" printOrder="Horizontal" pageWidth="595" pageHeight="842" columnWidth="557" leftMargin="19" rightMargin="19" topMargin="19" bottomMargin="19" uuid="34c13d5a-cd6b-451e-8001-9fd298d2274a">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="0"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="1000"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="0.2"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<style name="Crosstab_CH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab_CG" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab_CT" mode="Opaque" backcolor="#005FB3">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab_CD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab 1_CH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab 1_CG" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab 1_CT" mode="Opaque" backcolor="#005FB3">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab 1_CD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="DatasetRehabsos" uuid="82d2b13e-308a-417d-9a5a-c8b9bb311991">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="0.2"/>
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="235"/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="753"/>
+		<queryString>
+			<![CDATA[SELECT
+  no_rawat,
+  tanggal,
+  'a. Motivasi Berkelompok' AS poin,
+  CAST(motivasi AS UNSIGNED) AS nilai
+FROM rehabsos_kelompok
+UNION ALL
+SELECT
+  no_rawat,
+  tanggal,
+  'b. Rasa Senasib' AS poin,
+  CAST(rasa_senasib AS UNSIGNED) AS nilai
+FROM rehabsos_kelompok
+UNION ALL
+SELECT
+  no_rawat,
+  tanggal,
+  'c. Rasa Kebersamaan' AS poin,
+  CAST(rasa_kebersamaan AS UNSIGNED) AS nilai
+FROM rehabsos_kelompok
+UNION ALL
+SELECT
+  no_rawat,
+  tanggal,
+  'd. Sikap terhadap berkelompok' AS poin,
+  CAST(sikap AS UNSIGNED) AS nilai
+FROM rehabsos_kelompok
+UNION ALL
+SELECT
+  no_rawat,
+  tanggal,
+  'e. Kemampuan memahami informasi' AS poin,
+  CAST(paham_info AS UNSIGNED) AS nilai
+FROM rehabsos_kelompok
+UNION ALL
+SELECT
+  no_rawat,
+  tanggal,
+  'f. Sosialisasi' AS poin,
+  CAST(sosialisasi AS UNSIGNED) AS nilai
+FROM rehabsos_kelompok
+UNION ALL
+SELECT
+  no_rawat,
+  tanggal,
+  'g. Belajar berhubungan dengan ind lain' AS poin,
+  CAST(hub_lain AS UNSIGNED) AS nilai
+FROM rehabsos_kelompok
+UNION ALL
+SELECT
+  no_rawat,
+  tanggal,
+  'h. Keakraban' AS poin,
+  CAST(keakraban AS UNSIGNED) AS nilai
+FROM rehabsos_kelompok
+UNION ALL
+SELECT
+  no_rawat,
+  tanggal,
+  'i. Toleransi' AS poin,
+  CAST(toleransi AS UNSIGNED) AS nilai
+FROM rehabsos_kelompok
+UNION ALL
+SELECT
+  no_rawat,
+  tanggal,
+  'j. Penyaluran Emosi' AS poin,
+  CAST(penyaluran_emosi AS UNSIGNED) AS nilai
+FROM rehabsos_kelompok
+UNION ALL
+SELECT
+  no_rawat,
+  tanggal,
+  'k. Pengendalian Emosi' AS poin,
+  CAST(pengendalian_emosi AS UNSIGNED) AS nilai
+FROM rehabsos_kelompok
+UNION ALL
+SELECT
+  no_rawat,
+  tanggal,
+  'l. Peniruan Perilaku' AS poin,
+  CAST(peniruan AS UNSIGNED) AS nilai
+FROM rehabsos_kelompok
+UNION ALL
+SELECT
+  no_rawat,
+  tanggal,
+  'm. Potensi Pengembangan diri' AS poin,
+  CAST(potensi_pengembangan AS UNSIGNED) AS nilai
+FROM rehabsos_kelompok
+UNION ALL
+SELECT
+  no_rawat,
+  tanggal,
+  'n. Inisiatif berbicara' AS poin,
+  CAST(inisiatif AS UNSIGNED) AS nilai
+FROM rehabsos_kelompok
+UNION ALL
+SELECT
+  no_rawat,
+  tanggal,
+  'o. Kemampuan pemecahan masalah' AS poin,
+  CAST(problem_solve AS UNSIGNED) AS nilai
+FROM rehabsos_kelompok
+ORDER BY poin, tanggal]]>
+		</queryString>
+		<field name="no_rawat" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.label" value="no_rawat"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_kelompok"/>
+		</field>
+		<field name="tanggal" class="java.sql.Timestamp">
+			<property name="com.jaspersoft.studio.field.label" value="tanggal"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_kelompok"/>
+		</field>
+		<field name="poin" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.label" value="poin"/>
+		</field>
+		<field name="nilai" class="java.math.BigInteger">
+			<property name="com.jaspersoft.studio.field.label" value="nilai"/>
+		</field>
+	</subDataset>
+	<parameter name="namars" class="java.lang.String"/>
+	<parameter name="alamatrs" class="java.lang.String"/>
+	<parameter name="kotars" class="java.lang.String"/>
+	<parameter name="propinsirs" class="java.lang.String"/>
+	<parameter name="kontakrs" class="java.lang.String"/>
+	<parameter name="emailrs" class="java.lang.String"/>
+	<parameter name="logo" class="java.io.InputStream"/>
+	<parameter name="finger" class="java.lang.String"/>
+	<parameter name="norawat" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT 
+    reg_periksa.no_rawat,
+    pasien.no_rkm_medis,
+    pasien.nm_pasien,
+    pasien.pnd,
+    IF(pasien.jk='L','Laki-laki','Perempuan') AS jk,
+    pasien.tgl_lahir,
+    bangsal.nm_bangsal,
+    kamar_inap.diagnosa_awal,
+    rehabsos_kelompok.petugas 
+FROM reg_periksa 
+INNER JOIN pasien ON reg_periksa.no_rkm_medis = pasien.no_rkm_medis 
+INNER JOIN rehabsos_kelompok ON reg_periksa.no_rawat = rehabsos_kelompok.no_rawat
+INNER JOIN kamar_inap ON kamar_inap.no_rawat=reg_periksa.no_rawat
+INNER JOIN kamar ON kamar.kd_kamar = kamar_inap.kd_kamar
+INNER JOIN bangsal ON bangsal.kd_bangsal = kamar.kd_bangsal
+ORDER BY kamar_inap.tgl_keluar desc
+LIMIT 1]]>
+	</queryString>
+	<field name="no_rawat" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="no_rawat"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reg_periksa"/>
+		<property name="com.jaspersoft.studio.field.name" value="no_rawat"/>
+	</field>
+	<field name="no_rkm_medis" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="no_rkm_medis"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+	</field>
+	<field name="nm_pasien" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="nm_pasien"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+	</field>
+	<field name="pnd" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pnd"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+	</field>
+	<field name="jk" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="jk"/>
+	</field>
+	<field name="tgl_lahir" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.label" value="tgl_lahir"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+	</field>
+	<field name="nm_bangsal" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="nm_bangsal"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="bangsal"/>
+	</field>
+	<field name="diagnosa_awal" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="diagnosa_awal"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="kamar_inap"/>
+	</field>
+	<field name="petugas" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="petugas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_kelompok"/>
+	</field>
+	<title>
+		<band height="59">
+			<textField>
+				<reportElement x="0" y="44" width="555" height="14" uuid="2c2c779f-b976-4237-b015-6090c3225557"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["E-mail : "+$P{emailrs}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="34" width="555" height="14" uuid="096e469d-73a2-4167-94c4-8556ac919cd3"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{kontakrs}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="9" width="555" height="17" uuid="089bdb6c-b5b3-4316-a58f-578a0ed38d87"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="12"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{namars}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="23" width="555" height="14" uuid="85a023cf-6a86-4f25-b02d-c0678e881437"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{alamatrs}+", "+$P{kotars}+", "+$P{propinsirs}]]></textFieldExpression>
+			</textField>
+			<image scaleImage="FillFrame" isUsingCache="true" onErrorType="Blank">
+				<reportElement x="1" y="10" width="45" height="45" uuid="7cbac9b1-a974-4d0d-8de0-94b99cdd60f2"/>
+				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
+			</image>
+			<line>
+				<reportElement x="0" y="56" width="557" height="1" uuid="46d14ded-763b-4c5a-add9-89cb79e36fd3"/>
+				<graphicElement>
+					<pen lineWidth="2.0" lineStyle="Double"/>
+				</graphicElement>
+			</line>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="88">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="5" width="556" height="17" backcolor="#F0F0DC" uuid="483b560c-54ec-4c2b-acb9-f1052e87d9a1"/>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="9" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[HASIL REHABILITASI SOSIAL MATRIKS TERAPI KELOMPOK]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="80" y="70" width="170" height="18" uuid="a46797d9-2d82-45ab-b576-5e1a23101de0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nm_pasien}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="70" width="70" height="18" uuid="00f0582f-0b59-45b5-8da0-a63826f00fa8">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[Nama Pasien]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="80" y="50" width="170" height="18" uuid="cdcecde3-7a34-462b-a370-c3e94093fd7b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_rawat}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="50" width="70" height="18" uuid="6caaade9-68e5-4401-8a3a-3a5074d2daaf">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[No Rawat]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="70" y="70" width="10" height="18" uuid="361bfc19-b867-4c5c-80ea-f0e0c50f5203">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="70" y="50" width="10" height="18" uuid="aaef70ca-2316-4602-9bd6-1df2f5b29ecd">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="280" y="30" width="70" height="18" uuid="88913fdc-e734-4cf9-adaa-303edede4b03">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[Bangsal]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="350" y="30" width="10" height="18" uuid="679b9414-2037-4df2-8906-082a3547aca1">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="360" y="30" width="170" height="18" uuid="7b3e541e-f730-44a1-8ad6-748e7d6d7570">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nm_bangsal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="360" y="69" width="170" height="18" uuid="653cbbd9-6410-4948-9c17-098dce2223bf">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pnd}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="350" y="69" width="10" height="18" uuid="3b42ca2d-d618-415c-a8e8-52c9a68af3f8">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="280" y="69" width="70" height="18" uuid="c685b252-452f-4026-bedb-5afde086c53b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[Pendidikan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="280" y="49" width="70" height="18" uuid="5d089e7a-64e2-4a0a-bff9-93fab1fed970">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[Diagnosa]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="360" y="49" width="170" height="18" uuid="5892f720-7103-4274-a2f5-fa87f81c38ed">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{diagnosa_awal}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="350" y="49" width="10" height="18" uuid="04e03c42-3b7f-4285-945a-7af10651b2ea">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="31" width="70" height="18" uuid="4f7ca026-8c1f-472f-a718-15dc6a2f262b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[No RM]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="80" y="31" width="170" height="18" uuid="7db2b94d-dcf9-4a73-a25b-ca99b0d74ce9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_rkm_medis}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="70" y="31" width="10" height="18" uuid="bc91e82b-aba2-4e51-9025-1746cd3324a4">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="30">
+			<staticText>
+				<reportElement x="30" y="9" width="470" height="20" uuid="3ed5cebd-e657-4d7b-a01b-7353dab4a10e"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[Terapi Kelompok ke:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="290" y="9" width="70" height="20" uuid="c70676e7-b174-4438-858c-c04ef502eac0">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[II]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="220" y="9" width="70" height="20" uuid="47f2db24-7838-401a-82ca-5ac3d1a0a543">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[I]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="360" y="9" width="70" height="20" uuid="43262c1a-8b0f-4ca8-a0d3-e849ccc8eb51">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[III]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="430" y="9" width="70" height="20" uuid="914c519f-3b0a-4860-8d10-c99be19f8c3b">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.0"/>
+					<leftPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[IV]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<summary>
+		<band height="603" splitType="Stretch">
+			<crosstab>
+				<reportElement x="30" y="-1" width="470" height="240" uuid="9361ccac-0384-468c-aeae-ea6e0c0909d6">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+					<property name="com.jaspersoft.studio.crosstab.style.header" value="Crosstab 1_CH"/>
+					<property name="com.jaspersoft.studio.crosstab.style.group" value="Crosstab 1_CG"/>
+					<property name="com.jaspersoft.studio.crosstab.style.total" value="Crosstab 1_CT"/>
+					<property name="com.jaspersoft.studio.crosstab.style.detail" value="Crosstab 1_CD"/>
+				</reportElement>
+				<crosstabDataset>
+					<dataset>
+						<datasetRun subDataset="DatasetRehabsos" uuid="66f12c56-f294-4f2f-8906-9ef52e87c4c6">
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+					</dataset>
+				</crosstabDataset>
+				<rowGroup name="poin" width="190" totalPosition="End">
+					<bucket class="java.lang.String">
+						<bucketExpression><![CDATA[$F{poin}]]></bucketExpression>
+					</bucket>
+					<crosstabRowHeader>
+						<cellContents mode="Opaque" style="Crosstab 1_CH">
+							<textField>
+								<reportElement mode="Opaque" x="0" y="0" width="190" height="20" uuid="e7f42649-6003-46f6-a9c1-dae8063f7699"/>
+								<textElement>
+									<font fontName="Tahoma" size="9"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{poin}]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabRowHeader>
+					<crosstabTotalRowHeader>
+						<cellContents mode="Opaque" style="Crosstab 1_CT">
+							<staticText>
+								<reportElement mode="Transparent" x="0" y="0" width="190" height="20" forecolor="#FFFFFF" uuid="360799dc-c44c-4ff3-b25b-d5a71e4c6313"/>
+								<textElement>
+									<font fontName="Tahoma" size="9"/>
+								</textElement>
+								<text><![CDATA[Total poin]]></text>
+							</staticText>
+						</cellContents>
+					</crosstabTotalRowHeader>
+				</rowGroup>
+				<columnGroup name="tanggal" height="20">
+					<bucket class="java.sql.Timestamp">
+						<bucketExpression><![CDATA[$F{tanggal}]]></bucketExpression>
+					</bucket>
+					<crosstabColumnHeader>
+						<cellContents mode="Opaque" style="Crosstab 1_CH">
+							<textField>
+								<reportElement stretchType="RelativeToTallestObject" mode="Opaque" x="0" y="0" width="70" height="20" uuid="23af7414-7ecc-4027-ae62-c18a36880551"/>
+								<textElement textAlignment="Center">
+									<font fontName="Tahoma" size="9"/>
+								</textElement>
+								<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/YYYY").format($V{tanggal})]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabColumnHeader>
+					<crosstabTotalColumnHeader>
+						<cellContents mode="Opaque" style="Crosstab 1_CT">
+							<staticText>
+								<reportElement stretchType="ContainerHeight" x="0" y="0" width="60" height="20" forecolor="#FFFFFF" uuid="24e71945-718f-4f16-b5f2-80eacefd5856"/>
+								<text><![CDATA[Total tanggal]]></text>
+							</staticText>
+						</cellContents>
+					</crosstabTotalColumnHeader>
+				</columnGroup>
+				<measure name="nilai_MEASURE" class="java.lang.Integer" calculation="Sum">
+					<measureExpression><![CDATA[$F{nilai}]]></measureExpression>
+				</measure>
+				<crosstabCell width="70" height="20">
+					<cellContents mode="Opaque" style="Crosstab 1_CD">
+						<textField>
+							<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="70" height="20" uuid="82d98a83-ef03-4763-8dd0-2acb40503dfc"/>
+							<textElement textAlignment="Center">
+								<font fontName="Tahoma" size="9"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{nilai_MEASURE}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="60" height="20" columnTotalGroup="tanggal">
+					<cellContents mode="Opaque" style="Crosstab 1_CT">
+						<textField>
+							<reportElement stretchType="ContainerHeight" x="0" y="0" width="60" height="20" forecolor="#FFFFFF" uuid="24f4fbed-32dc-4c09-b279-5d40dd63c482"/>
+							<textFieldExpression><![CDATA[$V{nilai_MEASURE}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="70" height="20" rowTotalGroup="poin">
+					<cellContents mode="Opaque" style="Crosstab 1_CT">
+						<textField>
+							<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="70" height="20" forecolor="#FFFFFF" uuid="d629691d-69cf-4bd9-bd27-19813fa20941"/>
+							<textElement textAlignment="Center">
+								<font fontName="Tahoma" size="9"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{nilai_MEASURE}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="60" height="20" rowTotalGroup="poin" columnTotalGroup="tanggal">
+					<cellContents mode="Opaque" style="Crosstab 1_CT">
+						<textField>
+							<reportElement stretchType="ContainerHeight" x="0" y="0" width="60" height="20" forecolor="#FFFFFF" uuid="079aee7f-df75-4a0e-82c3-fa5121cf2085"/>
+							<textFieldExpression><![CDATA[$V{nilai_MEASURE}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+			</crosstab>
+			<staticText>
+				<reportElement x="30" y="0" width="100" height="20" uuid="ad4f7da3-b6d1-4624-bbce-8cdfb3d4cd28"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<text><![CDATA[Tanggal]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="346" y="390" width="210" height="30" uuid="1a49880e-f1c3-47d3-b2a9-273ef497d58d"/>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Semarang, " + new SimpleDateFormat("dd MMMM yyyy", new Locale("id", "ID")).format(new Date())]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement x="392" y="410" width="118" height="130" isRemoveLineWhenBlank="true" uuid="ff680017-bb15-4c09-893f-68860c334e2c">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
+			<textField>
+				<reportElement x="381" y="533" width="140" height="30" uuid="39bccfde-a57e-4697-b4f1-849f7d544e15"/>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{petugas}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

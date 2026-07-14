@@ -1,0 +1,625 @@
+package inventory;
+import fungsi.WarnaTable;
+import fungsi.batasInput;
+import fungsi.koneksiDB;
+import fungsi.sekuel;
+import fungsi.validasi;
+import fungsi.akses;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.Map;
+import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.event.DocumentEvent;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableColumn;
+import simrskhanza.DlgCariBangsal;
+
+public class DlgBookingAminoMobile extends javax.swing.JDialog {
+    private final DefaultTableModel tabMode;
+    private sekuel Sequel=new sekuel();
+    private validasi Valid=new validasi();
+    private Connection koneksi=koneksiDB.condb();    
+    private DlgBarang barang=new DlgBarang(null,false);
+    private PreparedStatement ps;
+    private ResultSet rs;
+    private DlgCariBangsal bangsal=new DlgCariBangsal(null,false);
+    private static Connection db_online=null;
+    private String url = "jdbc:mysql://192.168.0.2:3345/db_online";
+
+    /** 
+     * @param parent
+     * @param modal */
+    public DlgBookingAminoMobile(java.awt.Frame parent, boolean modal) {
+        super(parent, modal);
+        initComponents();
+
+        tabMode=new DefaultTableModel(null,new Object[]{
+            "Kode Booking","Nama User","Nama Pasien","Tanggal Booking","No. Rekam Medis","Tanggal Periksa",
+            "Jam Periksa","Dokter","Poliklinik","Waktu Kunjungan","Status","Jenis Kunjungan","Jenis Pasien"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+        };
+        tbDokter.setModel(tabMode);
+
+        tbDokter.setPreferredScrollableViewportSize(new Dimension(800,800));
+        tbDokter.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (int i = 0; i < 13; i++) {
+            TableColumn column = tbDokter.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(120);
+            }else if(i==1){
+                column.setPreferredWidth(150);
+            }else if(i==2){
+                column.setPreferredWidth(150);
+            }else if(i==3){
+                column.setPreferredWidth(150);
+            }else if(i==4){
+                column.setPreferredWidth(100);
+            }else if(i==5){
+                column.setPreferredWidth(100);
+            }else if(i==6){
+                column.setPreferredWidth(150);
+            }else if(i==7){
+                column.setPreferredWidth(180);
+            }else if(i==8){
+                column.setPreferredWidth(180);
+            }else if(i==9){
+                column.setPreferredWidth(130);
+            }else if(i==10){
+                column.setPreferredWidth(60);
+            }else if(i==11){
+                column.setPreferredWidth(90);
+            }else if(i==12){
+                column.setPreferredWidth(90);
+            }
+        }
+        tbDokter.setDefaultRenderer(Object.class, new WarnaTable());         
+        
+        TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        if(koneksiDB.CARICEPAT().equals("aktif")){
+            TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
+                @Override
+                public void insertUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        prosesCari();
+                    }
+                }
+                @Override
+                public void removeUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        prosesCari();
+                    }
+                }
+                @Override
+                public void changedUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        prosesCari();
+                    }
+                }
+            });
+        }   
+        
+        barang.getTable().addKeyListener(new KeyListener() {
+            @Override
+            public void keyTyped(KeyEvent e) {}
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if(akses.getform().equals("DlgRiwayatBarangMedis")){
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        barang.dispose();                    
+                    }                
+                }
+            }
+            @Override
+            public void keyReleased(KeyEvent e) {}
+        });
+        
+    }    
+    /** This method is called from within the constructor to
+     * initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is
+     * always regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        Kd2 = new widget.TextBox();
+        jPopupMenu1 = new javax.swing.JPopupMenu();
+        MnGantiStatus = new javax.swing.JMenuItem();
+        internalFrame1 = new widget.InternalFrame();
+        scrollPane1 = new widget.ScrollPane();
+        tbDokter = new widget.Table();
+        panelisi1 = new widget.panelisi();
+        label11 = new widget.Label();
+        Tgl1 = new widget.Tanggal();
+        label18 = new widget.Label();
+        Tgl2 = new widget.Tanggal();
+        label19 = new widget.Label();
+        cmbLokasi = new widget.ComboBox();
+        label10 = new widget.Label();
+        TCari = new widget.TextBox();
+        BtnCari = new widget.Button();
+        BtnAll = new widget.Button();
+        label9 = new widget.Label();
+        BtnPrint = new widget.Button();
+        BtnKeluar = new widget.Button();
+
+        Kd2.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        Kd2.setName("Kd2"); // NOI18N
+        Kd2.setPreferredSize(new java.awt.Dimension(207, 23));
+
+        jPopupMenu1.setName("jPopupMenu1"); // NOI18N
+
+        MnGantiStatus.setBackground(new java.awt.Color(255, 255, 254));
+        MnGantiStatus.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnGantiStatus.setForeground(new java.awt.Color(50, 50, 50));
+        MnGantiStatus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnGantiStatus.setText("Batal");
+        MnGantiStatus.setName("MnGantiStatus"); // NOI18N
+        MnGantiStatus.setPreferredSize(new java.awt.Dimension(270, 26));
+        MnGantiStatus.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnGantiStatusActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnGantiStatus);
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setUndecorated(true);
+        setResizable(false);
+
+        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Daftar Pasien Booking Amino Mobile ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame1.setName("internalFrame1"); // NOI18N
+        internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
+
+        scrollPane1.setName("scrollPane1"); // NOI18N
+        scrollPane1.setOpaque(true);
+
+        tbDokter.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {},
+                {},
+                {},
+                {}
+            },
+            new String [] {
+
+            }
+        ));
+        tbDokter.setComponentPopupMenu(jPopupMenu1);
+        tbDokter.setName("tbDokter"); // NOI18N
+        scrollPane1.setViewportView(tbDokter);
+
+        internalFrame1.add(scrollPane1, java.awt.BorderLayout.CENTER);
+
+        panelisi1.setName("panelisi1"); // NOI18N
+        panelisi1.setPreferredSize(new java.awt.Dimension(100, 56));
+        panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
+
+        label11.setText("Tanggal :");
+        label11.setName("label11"); // NOI18N
+        label11.setPreferredSize(new java.awt.Dimension(53, 23));
+        panelisi1.add(label11);
+
+        Tgl1.setDisplayFormat("dd-MM-yyyy");
+        Tgl1.setName("Tgl1"); // NOI18N
+        Tgl1.setPreferredSize(new java.awt.Dimension(90, 23));
+        panelisi1.add(Tgl1);
+
+        label18.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        label18.setText("s.d.");
+        label18.setName("label18"); // NOI18N
+        label18.setPreferredSize(new java.awt.Dimension(25, 23));
+        panelisi1.add(label18);
+
+        Tgl2.setDisplayFormat("dd-MM-yyyy");
+        Tgl2.setName("Tgl2"); // NOI18N
+        Tgl2.setPreferredSize(new java.awt.Dimension(90, 23));
+        panelisi1.add(Tgl2);
+
+        label19.setText("Status :");
+        label19.setName("label19"); // NOI18N
+        label19.setPreferredSize(new java.awt.Dimension(75, 23));
+        panelisi1.add(label19);
+
+        cmbLokasi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-- Pilih Status --", "Belum", "Terdaftar", "Batal" }));
+        cmbLokasi.setName("cmbLokasi"); // NOI18N
+        cmbLokasi.setPreferredSize(new java.awt.Dimension(150, 23));
+        panelisi1.add(cmbLokasi);
+
+        label10.setText("Key Word :");
+        label10.setName("label10"); // NOI18N
+        label10.setPreferredSize(new java.awt.Dimension(69, 23));
+        panelisi1.add(label10);
+
+        TCari.setName("TCari"); // NOI18N
+        TCari.setPreferredSize(new java.awt.Dimension(170, 23));
+        TCari.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                TCariKeyPressed(evt);
+            }
+        });
+        panelisi1.add(TCari);
+
+        BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
+        BtnCari.setMnemonic('2');
+        BtnCari.setToolTipText("Alt+2");
+        BtnCari.setName("BtnCari"); // NOI18N
+        BtnCari.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnCari.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCariActionPerformed(evt);
+            }
+        });
+        BtnCari.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnCariKeyPressed(evt);
+            }
+        });
+        panelisi1.add(BtnCari);
+
+        BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
+        BtnAll.setMnemonic('A');
+        BtnAll.setToolTipText("Alt+A");
+        BtnAll.setName("BtnAll"); // NOI18N
+        BtnAll.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnAll.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnAllActionPerformed(evt);
+            }
+        });
+        BtnAll.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnAllKeyPressed(evt);
+            }
+        });
+        panelisi1.add(BtnAll);
+
+        label9.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        label9.setName("label9"); // NOI18N
+        label9.setPreferredSize(new java.awt.Dimension(19, 30));
+        panelisi1.add(label9);
+
+        BtnPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
+        BtnPrint.setMnemonic('P');
+        BtnPrint.setText("Cetak");
+        BtnPrint.setToolTipText("Alt+P");
+        BtnPrint.setName("BtnPrint"); // NOI18N
+        BtnPrint.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnPrint.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnPrintActionPerformed(evt);
+            }
+        });
+        BtnPrint.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnPrintKeyPressed(evt);
+            }
+        });
+        panelisi1.add(BtnPrint);
+
+        BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
+        BtnKeluar.setMnemonic('K');
+        BtnKeluar.setText("Keluar");
+        BtnKeluar.setToolTipText("Alt+K");
+        BtnKeluar.setName("BtnKeluar"); // NOI18N
+        BtnKeluar.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnKeluar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnKeluarActionPerformed(evt);
+            }
+        });
+        BtnKeluar.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnKeluarKeyPressed(evt);
+            }
+        });
+        panelisi1.add(BtnKeluar);
+
+        internalFrame1.add(panelisi1, java.awt.BorderLayout.PAGE_END);
+
+        getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+/*
+private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKeyPressed
+    Valid.pindah(evt,BtnCari,Nm);
+}//GEN-LAST:event_TKdKeyPressed
+*/
+
+    private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+//        if(tabMode.getRowCount()==0){
+//            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+//            TCari.requestFocus();
+//        }else if(tabMode.getRowCount()!=0){
+//            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+//            Map<String, Object> param = new HashMap<>(); 
+//            param.put("namars",akses.getnamars());
+//            param.put("alamatrs",akses.getalamatrs());
+//            param.put("kotars",akses.getkabupatenrs());
+//            param.put("propinsirs",akses.getpropinsirs());
+//            param.put("kontakrs",akses.getkontakrs());
+//            param.put("emailrs",akses.getemailrs());   
+//            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+//            if(nmbar.getText().trim().equals("")&&NmGudang.getText().trim().equals("")&&TCari.getText().trim().equals("")){
+//                Valid.MyReportqry("rptRiwayatBarangMedis.jasper","report","::[ Riwayat Obat, Alkes & BHP ]::",
+//                    "select riwayat_barang_medis.kode_brng,databarang.nama_brng,"+
+//                    "riwayat_barang_medis.stok_awal,riwayat_barang_medis.masuk,"+
+//                    "riwayat_barang_medis.keluar,riwayat_barang_medis.stok_akhir,"+
+//                    "riwayat_barang_medis.posisi,riwayat_barang_medis.tanggal,"+
+//                    "riwayat_barang_medis.jam,riwayat_barang_medis.petugas,"+
+//                    "riwayat_barang_medis.kd_bangsal,bangsal.nm_bangsal,"+
+//                    "riwayat_barang_medis.status,riwayat_barang_medis.no_batch,"+
+//                    "riwayat_barang_medis.no_faktur,riwayat_barang_medis.keterangan from riwayat_barang_medis "+
+//                    "inner join bangsal inner join databarang on "+
+//                    "riwayat_barang_medis.kode_brng=databarang.kode_brng and "+
+//                    "riwayat_barang_medis.kd_bangsal=bangsal.kd_bangsal where "+
+//                    "riwayat_barang_medis.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' order by riwayat_barang_medis.tanggal,riwayat_barang_medis.jam ",param);
+//            }else{
+//                Valid.MyReportqry("rptRiwayatBarangMedis.jasper","report","::[ Riwayat Obat, Alkes & BHP ]::",
+//                    "select riwayat_barang_medis.kode_brng,databarang.nama_brng,"+
+//                        "riwayat_barang_medis.stok_awal,riwayat_barang_medis.masuk,"+
+//                        "riwayat_barang_medis.keluar,riwayat_barang_medis.stok_akhir,"+
+//                        "riwayat_barang_medis.posisi,riwayat_barang_medis.tanggal,"+
+//                        "riwayat_barang_medis.jam,riwayat_barang_medis.petugas,"+
+//                        "riwayat_barang_medis.kd_bangsal,bangsal.nm_bangsal,"+
+//                        "riwayat_barang_medis.status,riwayat_barang_medis.no_batch,"+
+//                        "riwayat_barang_medis.no_faktur,riwayat_barang_medis.keterangan from riwayat_barang_medis "+
+//                        "inner join bangsal inner join databarang on "+
+//                        "riwayat_barang_medis.kode_brng=databarang.kode_brng and "+
+//                        "riwayat_barang_medis.kd_bangsal=bangsal.kd_bangsal where "+
+//                        "riwayat_barang_medis.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and databarang.nama_brng like '%"+nmbar.getText()+"%' and bangsal.nm_bangsal like '%"+NmGudang.getText()+"%' and "+
+//                        "(riwayat_barang_medis.kode_brng like '%"+TCari.getText().trim()+"%' or databarang.nama_brng like '%"+TCari.getText().trim()+"%' or riwayat_barang_medis.petugas like '%"+TCari.getText().trim()+"%' or riwayat_barang_medis.no_batch like '%"+TCari.getText().trim()+"%' or "+
+//                        "riwayat_barang_medis.no_faktur like '%"+TCari.getText().trim()+"%' or bangsal.nm_bangsal like '%"+TCari.getText().trim()+"%' or riwayat_barang_medis.kd_bangsal like '%"+TCari.getText().trim()+"%' or riwayat_barang_medis.status like '%"+TCari.getText().trim()+"%' or "+
+//                        "riwayat_barang_medis.keterangan like '%"+TCari.getText().trim()+"%' or riwayat_barang_medis.posisi like '%"+TCari.getText().trim()+"%') order by riwayat_barang_medis.tanggal,riwayat_barang_medis.jam ",param);
+//            }
+//                
+//            this.setCursor(Cursor.getDefaultCursor());
+//        }
+        
+    }//GEN-LAST:event_BtnPrintActionPerformed
+
+    private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPrintKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnPrintActionPerformed(null);
+        }else{
+            Valid.pindah(evt,Tgl2,BtnKeluar);
+        }
+    }//GEN-LAST:event_BtnPrintKeyPressed
+
+    private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
+        dispose();
+    }//GEN-LAST:event_BtnKeluarActionPerformed
+
+    private void BtnKeluarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnKeluarKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            dispose();
+        }else{Valid.pindah(evt,BtnPrint,Tgl1);}
+    }//GEN-LAST:event_BtnKeluarKeyPressed
+
+    private void TCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_ENTER){
+            BtnCariActionPerformed(null);
+        }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
+            BtnCari.requestFocus();
+        }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
+            BtnKeluar.requestFocus();
+        }
+    }//GEN-LAST:event_TCariKeyPressed
+
+    private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
+        koneksiDBOL();
+        prosesCari();
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_BtnCariActionPerformed
+
+    private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnCariActionPerformed(null);
+        }else{
+            Valid.pindah(evt, TCari, BtnAll);
+        }
+    }//GEN-LAST:event_BtnCariKeyPressed
+
+    private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
+        TCari.setText("");
+//        kdbar.setText("");
+//        nmbar.setText("");
+//        KdGudang.setText("");
+//        NmGudang.setText("");
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
+        prosesCari();
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_BtnAllActionPerformed
+
+    private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnAllActionPerformed(null);
+        }else{
+            Valid.pindah(evt, BtnPrint, BtnKeluar);
+        }
+    }//GEN-LAST:event_BtnAllKeyPressed
+
+    private void MnGantiStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnGantiStatusActionPerformed
+        if(tbDokter.getSelectedRow()>-1){
+            ganti();
+        }
+    }//GEN-LAST:event_MnGantiStatusActionPerformed
+
+    /**
+    * @param args the command line arguments
+    */
+    public static void main(String args[]) {
+        java.awt.EventQueue.invokeLater(() -> {
+            DlgBookingAminoMobile dialog = new DlgBookingAminoMobile(new javax.swing.JFrame(), true);
+            dialog.addWindowListener(new java.awt.event.WindowAdapter() {
+                @Override
+                public void windowClosing(java.awt.event.WindowEvent e) {
+                    System.exit(0);
+                }
+            });
+            dialog.setVisible(true);
+        });
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.Button BtnAll;
+    private widget.Button BtnCari;
+    private widget.Button BtnKeluar;
+    private widget.Button BtnPrint;
+    private widget.TextBox Kd2;
+    private javax.swing.JMenuItem MnGantiStatus;
+    private widget.TextBox TCari;
+    private widget.Tanggal Tgl1;
+    private widget.Tanggal Tgl2;
+    private widget.ComboBox cmbLokasi;
+    private widget.InternalFrame internalFrame1;
+    private javax.swing.JPopupMenu jPopupMenu1;
+    private widget.Label label10;
+    private widget.Label label11;
+    private widget.Label label18;
+    private widget.Label label19;
+    private widget.Label label9;
+    private widget.panelisi panelisi1;
+    private widget.ScrollPane scrollPane1;
+    private widget.Table tbDokter;
+    // End of variables declaration//GEN-END:variables
+
+    private void prosesCari() {
+       Valid.tabelKosong(tabMode);      
+       try{   
+            if(cmbLokasi.getSelectedIndex()==0 && TCari.getText().trim().equals("")){
+                ps=db_online.prepareStatement(
+                    "SELECT  " +
+                    "br.kode_booking,  " +
+                    "tb_user.nama,  " +
+                    "pasien.nm_pasien,  " +
+                    "br.tanggal_booking,  " +
+                    "br.no_rkm_medis,  " +
+                    "br.tanggal_periksa,  " +
+                    "br.jam_periksa,  " +
+                    "sik.dokter.nm_dokter,  " +
+                    "sik.poliklinik.nm_poli,  " +
+                    "br.waktu_kunjungan,  " +
+                    "br.status_reg,  " +
+                    "br.jns_kunjungan,  " +
+                    "br.jns_pas  " +
+                    "FROM booking_registrasi br " +
+                    "INNER JOIN pasien ON pasien.id_pasien = br.id_pasien  " +
+                    "INNER JOIN tb_user ON tb_user.id = br.id_user " +
+                    "INNER JOIN sik.poliklinik ON sik.poliklinik.kd_poli = br.kd_poli " +
+                    "INNER JOIN sik.dokter ON sik.dokter.kd_dokter = br.kd_dokter "+
+                    "WHERE br.tanggal_periksa between ? and ? ORDER BY br.tanggal_booking desc ");
+            }else{
+                ps=db_online.prepareStatement(
+                    "SELECT  " +
+                    "br.kode_booking,  " +
+                    "tb_user.nama,  " +
+                    "pasien.nm_pasien,  " +
+                    "br.tanggal_booking,  " +
+                    "br.no_rkm_medis,  " +
+                    "br.tanggal_periksa,  " +
+                    "br.jam_periksa,  " +
+                    "sik.dokter.nm_dokter,  " +
+                    "sik.poliklinik.nm_poli,  " +
+                    "br.waktu_kunjungan,  " +
+                    "br.status_reg,  " +
+                    "br.jns_kunjungan,  " +
+                    "br.jns_pas  " +
+                    "FROM booking_registrasi br " +
+                    "INNER JOIN pasien ON pasien.id_pasien = br.id_pasien  " +
+                    "INNER JOIN tb_user ON tb_user.id = br.id_user " +
+                    "INNER JOIN sik.poliklinik ON sik.poliklinik.kd_poli = br.kd_poli " +
+                    "INNER JOIN sik.dokter ON sik.dokter.kd_dokter = br.kd_dokter "+    
+                    "WHERE br.tanggal_periksa between ? and ? and br.status_reg like ? and "+
+                    "(pasien.nm_pasien like ? or sik.dokter.nm_dokter like ? or sik.poliklinik.nm_poli like ? or "+
+                    "br.tanggal_booking like ? or br.kode_booking like ? or tb_user.nama like ? ) "+
+                    "ORDER BY br.tanggal_booking desc ");
+            }
+                
+            try {
+                if(cmbLokasi.getSelectedIndex()==0&&TCari.getText().trim().equals("")){
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                }else{
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                    ps.setString(3,"%"+cmbLokasi.getSelectedItem().toString()+"%");
+                    ps.setString(4,"%"+TCari.getText().trim()+"%");
+                    ps.setString(5,"%"+TCari.getText().trim()+"%");
+                    ps.setString(6,"%"+TCari.getText().trim()+"%");
+                    ps.setString(7,"%"+TCari.getText().trim()+"%");
+                    ps.setString(8,"%"+TCari.getText().trim()+"%");
+                    ps.setString(9,"%"+TCari.getText().trim()+"%");
+                }
+                rs=ps.executeQuery();            
+                while(rs.next()){
+                    tabMode.addRow(new Object[]{
+                        rs.getString("kode_booking"),
+                        rs.getString("nama"),rs.getString("nm_pasien"),
+                        rs.getString("tanggal_booking"),rs.getString("no_rkm_medis"),
+                        rs.getString("tanggal_periksa"),rs.getString("jam_periksa"),
+                        rs.getString("nm_dokter"),rs.getString("nm_poli"),
+                        rs.getString("waktu_kunjungan"),rs.getString("status_reg"),
+                        rs.getString("jns_kunjungan"),rs.getString("jns_pas")
+                    });                    
+                }    
+            } catch (Exception e) {
+                System.out.println("Notifikasi Data Barang : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }                
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }
+        
+    }
+    
+    public void isCek(){
+         BtnPrint.setEnabled(akses.getriwayat_obat_alkes_bhp());
+    }
+    
+    public void koneksiDBOL() {
+        try{
+            Class.forName("com.mysql.jdbc.Driver");
+        } catch(ClassNotFoundException e){
+            System.out.println("Jar : "+e.getMessage());
+        }
+        
+        try {
+            db_online=DriverManager.getConnection(url, "tamu", "1234");
+            System.out.println("Db_online berhasil konek");
+        } catch(SQLException e){
+            System.out.println("Error SQL :" + e.getMessage());
+        }
+    }
+    
+    private void ganti() {
+        Sequel.mengeditOnline("booking_registrasi","kode_booking=?","status_reg=?",2,new String[]{
+            "Batal",
+            tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString()
+        });
+        if(tabMode.getRowCount()!=0){prosesCari();}
+    }
+    
+}

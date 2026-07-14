@@ -1,0 +1,949 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 6.8.0-2ed8dfabb690ff337a5797129f2cd92902b0c87b  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="842" columnWidth="557" leftMargin="19" rightMargin="19" topMargin="19" bottomMargin="19" uuid="34c13d5a-cd6b-451e-8001-9fd298d2274a">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="0"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="1000"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="0.2"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="namars" class="java.lang.String"/>
+	<parameter name="alamatrs" class="java.lang.String"/>
+	<parameter name="kotars" class="java.lang.String"/>
+	<parameter name="propinsirs" class="java.lang.String"/>
+	<parameter name="kontakrs" class="java.lang.String"/>
+	<parameter name="emailrs" class="java.lang.String"/>
+	<parameter name="logo" class="java.io.InputStream"/>
+	<parameter name="diagnosa" class="java.lang.String"/>
+	<parameter name="lokalis" class="java.io.InputStream"/>
+	<parameter name="masalah" class="java.lang.String"/>
+	<parameter name="finger" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,
+rehabsos_daily.*, petugas.nama from reg_periksa 
+inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis 
+inner join rehabsos_daily on reg_periksa.no_rawat=rehabsos_daily.no_rawat
+inner join petugas on petugas.nip=rehabsos_daily.nip]]>
+	</queryString>
+	<field name="no_rawat" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="no_rawat"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reg_periksa"/>
+		<property name="com.jaspersoft.studio.field.name" value="no_rawat"/>
+	</field>
+	<field name="no_rkm_medis" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="no_rkm_medis"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+		<property name="com.jaspersoft.studio.field.name" value="no_rkm_medis"/>
+	</field>
+	<field name="nm_pasien" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="nm_pasien"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+		<property name="com.jaspersoft.studio.field.name" value="nm_pasien"/>
+	</field>
+	<field name="jk" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="jk"/>
+		<property name="com.jaspersoft.studio.field.name" value="jk"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+	</field>
+	<field name="tgl_lahir" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.label" value="tgl_lahir"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+		<property name="com.jaspersoft.studio.field.name" value="tgl_lahir"/>
+	</field>
+	<field name="COLUMN_6" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="no_rawat"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="tanggal" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.label" value="tanggal"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+		<property name="com.jaspersoft.studio.field.name" value="tanggal"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="cukur" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="cukur"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="keramas" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="keramas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="kuku" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="kuku"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="gigi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="gigi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="baju" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="baju"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="bersih_lingkungan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="bersih_lingkungan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="rapi_lingkungan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="rapi_lingkungan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="kebersamaan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="kebersamaan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="kerjasama" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="kerjasama"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="keakraban" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="keakraban"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="rapi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="rapi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="komunikasi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="komunikasi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="paham" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="paham"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="menutup" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="menutup"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="ket_cukur" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="ket_cukur"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="ket_keramas" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="ket_keramas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="ket_kuku" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="ket_kuku"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="ket_gigi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="ket_gigi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="ket_baju" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="ket_baju"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="ket_bersihlingkungan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="ket_bersihlingkungan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="ket_rapilingkungan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="ket_rapilingkungan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="ket_kebersamaan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="ket_kebersamaan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="ket_kerjasama" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="ket_kerjasama"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="ket_keakraban" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="ket_keakraban"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="ket_rapi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="ket_rapi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="ket_komunikasi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="ket_komunikasi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="ket_paham" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="ket_paham"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="ket_menutup" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="ket_menutup"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="nip" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="nip"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="rehabsos_daily"/>
+	</field>
+	<field name="nama" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="nama"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="petugas"/>
+	</field>
+	<title>
+		<band height="58">
+			<textField>
+				<reportElement x="0" y="44" width="555" height="14" uuid="2c2c779f-b976-4237-b015-6090c3225557"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["E-mail : "+$P{emailrs}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="34" width="555" height="14" uuid="096e469d-73a2-4167-94c4-8556ac919cd3"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{kontakrs}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="9" width="555" height="17" uuid="089bdb6c-b5b3-4316-a58f-578a0ed38d87"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="12"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{namars}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="23" width="555" height="14" uuid="85a023cf-6a86-4f25-b02d-c0678e881437"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{alamatrs}+", "+$P{kotars}+", "+$P{propinsirs}]]></textFieldExpression>
+			</textField>
+			<image scaleImage="FillFrame" isUsingCache="true" onErrorType="Blank">
+				<reportElement x="1" y="10" width="45" height="45" uuid="7cbac9b1-a974-4d0d-8de0-94b99cdd60f2"/>
+				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
+			</image>
+			<line>
+				<reportElement x="0" y="56" width="557" height="1" uuid="46d14ded-763b-4c5a-add9-89cb79e36fd3"/>
+				<graphicElement>
+					<pen lineWidth="2.0" lineStyle="Double"/>
+				</graphicElement>
+			</line>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="76">
+			<textField>
+				<reportElement x="61" y="42" width="140" height="11" uuid="bdc82151-e8ef-40c4-a760-f3d20bfe6b0c">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_rawat}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="353" y="30" width="67" height="11" uuid="fef90a74-3010-438f-a1f3-1edbe9ec5074">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{jk}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="353" y="42" width="67" height="11" uuid="c9fcea33-8109-4824-a554-1e4b03728f62">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tgl_lahir}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="53" y="42" width="7" height="11" uuid="9d64784e-56a9-4b04-9550-efcff60aa195">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2" y="42" width="50" height="11" uuid="6db1a25f-132c-48be-8d50-03a453e7d43d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[No. Rawat]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="289" y="30" width="57" height="11" uuid="4e6718ce-7836-4b36-8195-960fe4b7fb82">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Jenis Kelamin]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="289" y="42" width="57" height="11" uuid="be20b917-76f4-42f3-acb6-cc07bb43acfb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Tanggal Lahir]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="346" y="30" width="7" height="11" uuid="c708034a-ef45-44bc-9392-94b0e508c35e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="346" y="42" width="7" height="11" uuid="0f3e4120-e85f-4de2-9040-c597ab42719d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="10" width="556" height="17" backcolor="#F0F0DC" uuid="70067da6-762d-416f-a307-6f7e75602dec"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="9" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[HASIL REHABILITASI SOSIAL MATRIKS ACTIVITY DAILY LIVING]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="53" y="30" width="7" height="11" uuid="c17a8373-1dc8-4a42-bcaf-1257e75f8e8b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2" y="30" width="50" height="11" uuid="c2c30b3e-014b-4615-82cb-2889629ac1d3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[No. RM]]></text>
+			</staticText>
+			<textField>
+				<reportElement mode="Transparent" x="61" y="30" width="140" height="11" uuid="f459fc5d-c23b-4e0b-a4d0-6b5651fd77e1">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_rkm_medis}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="2" y="56" width="50" height="11" uuid="dcd1ed23-9cf9-43f8-8ff5-d8fcea122c0e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Nama Pasien]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="53" y="56" width="7" height="11" uuid="485af1f5-197c-47a3-b314-28d4c4e173a6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="61" y="56" width="228" height="11" uuid="6e3edfec-851d-47a1-9eb3-a72159b0ae7f">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nm_pasien}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="346" y="56" width="7" height="11" uuid="8c6d15a7-b3d3-4d9f-85b0-8d2a90090f29">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="353" y="56" width="67" height="11" uuid="4335826a-227c-4525-86f1-2c498aeabb60">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/YYYY").format($F{tanggal})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="289" y="56" width="57" height="11" uuid="d157df4d-5aa9-4db9-8d33-f1f29a4d6750">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Tanggal]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="612">
+			<staticText>
+				<reportElement x="8" y="247" width="161" height="11" uuid="9cd502a1-0b88-441d-8b53-b7c9de0efb4e">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[3. Keakraban]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="201" y="315" width="49" height="11" uuid="7ee6b6b0-9536-42eb-b926-b772dc6782e4">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{menutup}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="291" y="169" width="180" height="11" uuid="22fb3a31-7e2f-4787-9f6b-fa3f92c08809">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ket_rapilingkungan}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="8" y="213" width="161" height="11" uuid="a7f1d728-49fb-4602-9f3a-1b69e6031e18">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[1. Rasa Kebersamaan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="21" y="152" width="161" height="11" uuid="345b5c39-c3c7-4550-b9e5-ad4c99fc206d">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[a. Membersihkan lingkungan]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="201" y="281" width="49" height="11" uuid="bbda7b8a-84ff-404e-8cb7-0cc95496026b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{komunikasi}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="8" y="281" width="161" height="11" uuid="dc632c59-dbf3-4115-ba25-c58b156a05b1">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[5. Komunikasi]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="291" y="247" width="180" height="11" uuid="acfdfca8-d54d-4fa9-9e4d-f25181d3afe6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ket_keakraban}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="201" y="230" width="49" height="11" uuid="4eefdd88-fc4f-41f7-b26a-1d599ab2597c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{kerjasama}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="291" y="118" width="180" height="11" uuid="28524032-f74d-41b5-85e3-88a6d3de4c88">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ket_baju}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="201" y="152" width="49" height="11" uuid="f84fd7a4-f22c-46f6-b192-92b3ac45e77e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bersih_lingkungan}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="291" y="50" width="180" height="11" uuid="dc74e000-8c73-4562-a4a2-d4fdb82978cf">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ket_cukur}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="291" y="281" width="180" height="11" uuid="ab1f6bf3-ac08-48d0-bcc2-5c881b8ea802">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ket_komunikasi}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="291" y="84" width="180" height="11" uuid="e7ccd86f-add4-4f53-8f5f-0671b057da9d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ket_kuku}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="291" y="230" width="180" height="11" uuid="646cde21-3579-4b4e-afd6-41870cf278cc">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ket_kerjasama}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="21" y="84" width="161" height="11" uuid="60a46453-8bd1-4813-b390-edc6281ae27b">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[c. Potong kuku]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="201" y="118" width="49" height="11" uuid="8cf3d932-f700-4bad-9d0f-4a0f3bab0722">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{baju}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="8" y="135" width="161" height="11" uuid="0cf36cc0-02ee-4a45-b1ec-cf92996c2ba4">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[2. Terhadap lingkungan]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="291" y="152" width="180" height="11" uuid="2c26ef73-dd19-4d90-bdf7-d6592fb9a694">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ket_bersihlingkungan}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="201" y="213" width="49" height="11" uuid="afc17ac1-dbcd-444f-a348-efc7eccb3870">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{kebersamaan}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="8" y="33" width="161" height="11" uuid="51c1b0b6-4ccf-4f3a-8ec8-aa001bc64a62">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[1. Terhadap diri sendiri]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="201" y="264" width="49" height="11" uuid="4edb37ae-5444-43b5-b211-9e5d1b1341c7">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{rapi}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="201" y="84" width="49" height="11" uuid="6f4a4263-754e-4619-b4a3-e581ff23ceb9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{kuku}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="291" y="264" width="180" height="11" uuid="9a7d4838-2119-48b8-8907-79f9a880caaa">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ket_rapi}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="201" y="67" width="49" height="11" uuid="c1431fcd-bc31-4d07-b608-8edf9d12c5c2">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{keramas}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="21" y="67" width="161" height="11" uuid="acf703f8-c433-4c19-8202-c57e38c9104f">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[b. Keramas]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="291" y="101" width="180" height="11" uuid="7bc22d60-418f-4e1c-85b3-3f67caa1b9a1">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ket_gigi}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="21" y="50" width="161" height="11" uuid="f2ca2438-b5a9-43f3-9a1b-ed5604b87016">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[a. Cukur]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="8" y="298" width="161" height="11" uuid="d6502b60-1f14-40c6-84ec-3d508ea9673d">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[6. Memahami situasi]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="291" y="67" width="180" height="11" uuid="0125c435-aeac-415a-9266-a8056dbd8410">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ket_keramas}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="21" y="169" width="161" height="11" uuid="2c991443-e3d8-4fa4-bbf4-ab436ea48d7b">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[b. Merapikan lingkungan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="8" y="264" width="161" height="11" uuid="84f7cae4-8ffd-42bb-a0d0-eaedc10080a1">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[4. Rapi/tertib]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="201" y="247" width="49" height="11" uuid="fcb6ed38-fa88-45f1-928c-70b9cb2c385b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{keakraban}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="201" y="101" width="49" height="11" uuid="242ff0b0-e885-41df-be1e-f5bd23cfec62">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{gigi}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="291" y="298" width="180" height="11" uuid="4a2039d4-f711-400c-9e13-57fbad0cc290">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ket_paham}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="201" y="169" width="49" height="11" uuid="e1fb2f5e-3c16-49e7-b7dd-81299731d20f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{rapi_lingkungan}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="21" y="118" width="161" height="11" uuid="8c939429-ac74-4e6f-a67a-6eeb673fa462">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[e. Kerapihan baju]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="201" y="298" width="49" height="11" uuid="6ea91e21-48f9-4aef-8e03-a314daf95d60">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{paham}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="196" width="161" height="11" uuid="4e8a40ec-eb6a-4fad-a1ae-e0875eb7a331">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[II. PENYESUAIAN DIRI]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="291" y="213" width="180" height="11" uuid="54ff2f49-bc52-4a47-b3c5-4c4f1915fbc0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ket_kebersamaan}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="8" y="315" width="161" height="11" uuid="e642628a-08d9-4101-a6a0-c46e0608fe02">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[7. Menutup diri]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="201" y="50" width="49" height="11" uuid="a577bf73-705d-4679-8bc0-51403b36308b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cukur}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="16" width="161" height="11" uuid="c7033d4e-15df-4393-b040-78c747442b93">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[I. KEBERSIHAN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="21" y="101" width="161" height="11" uuid="10c8ce27-a88e-4bcb-a025-c28427050b80">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[d. Gigi dan mulut]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="8" y="230" width="161" height="11" uuid="7fc73e0d-008c-414e-b04e-f4da8780cea1">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[2. Kerjasama]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="291" y="315" width="180" height="11" uuid="1822fa95-1aa9-4a50-b5f1-4adcc4810819">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ket_menutup}]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement x="405" y="412" width="98" height="98" isRemoveLineWhenBlank="true" uuid="f4d0069d-0e46-4171-91de-45b7ef874177">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
+			<textField>
+				<reportElement mode="Transparent" x="372" y="380" width="165" height="40" uuid="444d6678-de7b-4f9e-9659-d031bd1b8b59">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Semarang, " + new SimpleDateFormat("dd MMMM yyyy", new Locale("id", "ID")).format(new Date())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Transparent" x="372" y="510" width="165" height="40" uuid="20f79ab7-2b61-4e5f-accc-dddea11544c5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nama}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>
